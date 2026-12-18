@@ -1,0 +1,25 @@
+Stift,Stiftnamn,Nät,Kopplas till,Passiva
+1,~INT,ZINT,J1.13 (IN (from C1000-F J4 / previous card)); J2.13 (OUT (to next card)),
+2,A1,ADR1,SW17.5 (ADDR A0 A1 A2),R21 10k
+3,A2,ADR2,SW17.4 (ADDR A0 A1 A2),R22 10k
+4,P00,Z1_KEY,SW1.1 (ZONE 1),R1 10k
+5,P01,Z2_KEY,SW2.1 (ZONE 2),R2 10k
+6,P02,Z3_KEY,SW3.1 (ZONE 3),R3 10k
+7,P03,Z4_KEY,SW4.1 (ZONE 4),R4 10k
+8,P04,Z5_KEY,SW5.1 (ZONE 5),R5 10k
+9,P05,Z6_KEY,SW6.1 (ZONE 6),R6 10k
+10,P06,Z7_KEY,SW7.1 (ZONE 7),R7 10k
+11,P07,Z8_KEY,SW8.1 (ZONE 8),R8 10k
+12,GND,GND,"(matningsnät, 49 anslutningar)",
+13,P10,Z9_KEY,SW9.1 (ZONE 9),R9 10k
+14,P11,Z10_KEY,SW10.1 (ZONE 10),R10 10k
+15,P12,GND,"(matningsnät, 49 anslutningar)",
+16,P13,GND,"(matningsnät, 49 anslutningar)",
+17,P14,GND,"(matningsnät, 49 anslutningar)",
+18,P15,GND,"(matningsnät, 49 anslutningar)",
+19,P16,GND,"(matningsnät, 49 anslutningar)",
+20,P17,GND,"(matningsnät, 49 anslutningar)",
+21,A0,ADR0,SW17.6 (ADDR A0 A1 A2),R20 10k
+22,SCL,I2C_SCL,J1.11 (IN (from C1000-F J4 / previous card)); J2.11 (OUT (to next card)),
+23,SDA,I2C_SDA,J1.12 (IN (from C1000-F J4 / previous card)); J2.12 (OUT (to next card)),
+24,VCC,+3V3,"(matningsnät, 24 anslutningar)",

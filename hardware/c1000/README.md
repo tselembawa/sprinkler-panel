@@ -17,3 +17,13 @@
 - OVP-återgång: vid FLT → fellarm, SHDN låg, BOOST_OFF hög ca 2 s, BOOST_OFF låg, SHDN hög. Fellarm kvarstår till kvittering.
 
 Ingen fysisk provning är gjord än.
+
+## Stiftlistor – `pinout/`
+Genererade direkt ur kortfilerna, så de stämmer med det som tillverkas.
+- `STIFTLISTOR.md` – alla processorer, portexpanderare (TCA9535), LED-drivare (TLC5925) och kontakter mellan korten i tabellform.
+- `M_U201_STM32H563ZIT6.csv` – huvudprocessorn, alla 144 stift: stiftnamn, nät, vad nätet går till (IC/kontaktstift) och passiva delar (pull-up/pull-down).
+- `M_U301/401/501/601_STM32G031C8T6.csv` – slingprocessorerna 1–4.
+- `*_TCA9535PWR.csv`, `*_TLC5925IPWR.csv` – vilken port/utgång som styr vilket relä, vilken knapp och vilken lysdiod (M, F och Z).
+- `M_J1352_kontakt.csv`, `F_J1/J4_kontakt.csv` – bandkablarna mellan korten.
+- `c1000_m_u201_pins.h`, `c1000_m_u301…u601_pins.h` – färdiga C-definitioner `PIN_<nät> GPIOx, n` för varje använd GPIO.
+- `verktyg/gen.py` – generatorn (Python 3). Kör igen om kortet ändras.

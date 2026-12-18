@@ -1,0 +1,27 @@
+Stift,Nät,Kopplas till
+1,+5V,"(matningsnät, 92 anslutningar)"
+2,+5V,"(matningsnät, 92 anslutningar)"
+3,GND,"(matningsnät, 724 anslutningar)"
+4,GND,"(matningsnät, 724 anslutningar)"
+5,+3V3,"(matningsnät, 207 anslutningar)"
+6,GND,"(matningsnät, 724 anslutningar)"
+7,DSPI_SCK,
+8,GND,"(matningsnät, 724 anslutningar)"
+9,DSPI_MOSI,
+10,DSPI_MISO,
+11,DOOR_LED_LE,U201.PB12 (STM32H563ZIT6)
+12,LED_OE_N,U1604.~OE (TLC5925IPWR); U1601.~OE (TLC5925IPWR); U1605.~OE (TLC5925IPWR); U1603.~OE (TLC5925IPWR); U201.PB13 (STM32H563ZIT6); U1602.~OE (TLC5925IPWR)
+13,DOOR_N_L,
+14,,
+15,KEY_N_L,
+16,,
+17,I2C2_SCL,U201.PF1 (STM32H563ZIT6)
+18,I2C2_SDA,U201.PF0 (STM32H563ZIT6)
+19,DOOR_INT,U201.PG10 (STM32H563ZIT6)
+20,GND,"(matningsnät, 724 anslutningar)"
+21,SYSFEL_LED_N,Q1385.D (2N7002)
+22,GND,"(matningsnät, 724 anslutningar)"
+23,,
+24,GND,"(matningsnät, 724 anslutningar)"
+25,+5V,"(matningsnät, 92 anslutningar)"
+26,GND,"(matningsnät, 724 anslutningar)"

@@ -1,0 +1,27 @@
+Stift,Nät,Kopplas till
+1,+5V,"(matningsnät, 39 anslutningar)"
+2,+5V,"(matningsnät, 39 anslutningar)"
+3,GND,"(matningsnät, 74 anslutningar)"
+4,GND,"(matningsnät, 74 anslutningar)"
+5,+3V3,"(matningsnät, 31 anslutningar)"
+6,GND,"(matningsnät, 74 anslutningar)"
+7,DSPI_SCK,J4.5 (TILL ZONKORT 1 (2x7 IDC)); U5.CLK (TLC5925IPWR); U24.CLK (TLC5925IPWR)
+8,GND,"(matningsnät, 74 anslutningar)"
+9,DSPI_MOSI,U5.SDI (TLC5925IPWR)
+10,,
+11,DOOR_LED_LE,J4.8 (TILL ZONKORT 1 (2x7 IDC)); U5.LE (TLC5925IPWR); U24.LE (TLC5925IPWR)
+12,LED_OE_N,J4.9 (TILL ZONKORT 1 (2x7 IDC)); U5.~OE (TLC5925IPWR); U24.~OE (TLC5925IPWR)
+13,DOOR_N_L,J77.1 (DÖRR/NYCKEL: 1=DÖRR 2=GND 3=NYCKEL 4=GND)
+14,,
+15,KEY_N_L,J77.3 (DÖRR/NYCKEL: 1=DÖRR 2=GND 3=NYCKEL 4=GND)
+16,,
+17,I2C2_SCL,U79.SCL (TCA9535PWR); U37.SCL (TCA9535PWR); J80.3 (LIGHT: 1=3V3 2=GND 3=SCL 4=SDA 5=ADDR); J4.11 (TILL ZONKORT 1 (2x7 IDC)); U71.SCL1 (PCA9306DCUR)
+18,I2C2_SDA,U79.SDA (TCA9535PWR); U37.SDA (TCA9535PWR); J80.4 (LIGHT: 1=3V3 2=GND 3=SCL 4=SDA 5=ADDR); J4.12 (TILL ZONKORT 1 (2x7 IDC)); U71.SDA1 (PCA9306DCUR)
+19,DOOR_INT,U79.~INT (TCA9535PWR); U37.~INT (TCA9535PWR); J4.13 (TILL ZONKORT 1 (2x7 IDC))
+20,GND,"(matningsnät, 74 anslutningar)"
+21,SYSFEL_LED_N,
+22,GND,"(matningsnät, 74 anslutningar)"
+23,,
+24,GND,"(matningsnät, 74 anslutningar)"
+25,+5V,"(matningsnät, 39 anslutningar)"
+26,GND,"(matningsnät, 74 anslutningar)"
