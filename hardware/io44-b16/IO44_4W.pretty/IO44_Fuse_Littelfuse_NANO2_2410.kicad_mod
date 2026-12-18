@@ -1,0 +1,181 @@
+(footprint "IO44_Fuse_Littelfuse_NANO2_2410"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Littelfuse NANO2 451/452/453, 6.1x2.69 mm, 2410. Pad 1.96x3.15 c/c 4.91 mm")
+	(tags "fuse NANO2 2410 452")
+	(property "Reference" "F2"
+		(at 0 -2.6 0)
+		(layer "F.Fab")
+		(uuid "77fadba3-30a0-4a64-925d-9fbbe96f9c53")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "3A T 125V"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "5a979c57-2505-4674-8b76-1ac4477098c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/4403874d27b94d47900c7dc357ce0299.pdf?productCode=C99550"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d7db2e77-325a-4654-9ef4-4d178c909c8b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ff82fc1b-b62d-4765-b4e9-397633d935ce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "0452003.MRL"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "516e7741-4b00-4b31-b7e4-a4c513f9ef2f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "Littelfuse"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "682f7265-a4e2-4f8f-868c-bed6832af9fd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C99550"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9a27a598-13a2-4be6-94a0-63ceae2d7626")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Note" "engangssakring 3 A tidsfordrojd 125 V, ersatter 60R250 (fick ej plats)"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6cb27992-cbd0-4295-9d22-80689481a066")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.2 -1.55)
+		(end 1.2 -1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7665df76-c41b-4a45-bc29-932e075f894e")
+	)
+	(fp_line
+		(start -1.2 1.55)
+		(end 1.2 1.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f1d0d87d-2e2b-40f3-98a5-65a95e8534c8")
+	)
+	(fp_rect
+		(start -3.8 -1.85)
+		(end 3.8 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "64d9911e-9660-4a75-bfa7-9810e0276159")
+	)
+	(fp_rect
+		(start -3.05 -1.345)
+		(end 3.05 1.345)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4a31acce-f5d5-4f74-9cfc-07b44e0f7d9b")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "776d050f-16ce-4ec6-90ff-3bc1ab6ad64b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.455 0)
+		(size 1.96 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "d1e5ed89-9adf-49b4-bfe5-2588c3c7e855")
+	)
+	(pad "2" smd rect
+		(at 2.455 0)
+		(size 1.96 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "208d10f1-df0d-4d9d-9dd7-2aaaa986dce3")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/IO44_4W.3dshapes/0452003MRL.step"
+		(offset
+			(xyz 0 0 1.35)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

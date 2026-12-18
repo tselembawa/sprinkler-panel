@@ -1,0 +1,23 @@
+IO44 - IO-B16 (2026-12-18, Claude)
+Bas: ChatGPT:s granskade IO-B15 (IO44_B15_KiCad_granskad.zip: L1-pads rattade till 1,4 x 4,2 mm,
+PWR_FLAG pa +5V, zoner fyllda, ERC/DRC 0).
+
+Anledning: L1 (Sunlord SWPA5040S330MT, Isat 1,3 A) hade for liten marginal mot LM5164:s
+toppstromgrans 1,25-1,75 A (ChatGPT:s anmarkning, korrekt).
+
+90. U14: LM5164DDAR (1 A) -> LM5163DDAR (0,5 A), LCSC C2873264. Samma kapsel och stiftordning
+    (1 GND, 2 VIN, 3 EN/UVLO, 4 RON, 5 FB, 6 PGOOD, 7 BST, 8 SW, EP). Toppstromgrans 0,63-0,87 A,
+    dalgrans 0,5-0,72 A. L1 Isat 1,3 A ligger 50 % over max-gransen. L1 behalls.
+91. R161 (RON): 40,2k -> 20k 1% (0603WAF2002T5E, C4184). fsw = 2500 x 5 / 20 = 625 kHz.
+    Spolrippel 33 uH: ca 0,21 A vid 39 V, 0,23 A vid 69 V -> topp ca 0,48 A vid 0,37 A last
+    (under min-gransen 0,63 A). Min on-tid vid 69 V: 116 ns (> 50 ns).
+92. R164 (rippelinjektion): 200k -> 100k 1206 (1206W4F1003T5E, C17900). Med C60 3,3n:
+    ca 21 mV vid 39 V och 18 mV vid 20 V pa FB (TI: 20 mV mal, minst 12 mV).
+93. Revision IO-B16 i schema och baksidestryck.
+
+Koppar och placering oforandrade fran granskade B15. Endast varden/LCSC i schema, kort och BOM
+samt revisionstexten pa baksidan.
+ATT GORA FOR ChatGPT: ERC/DRC, exportera Gerber igen (baksidestrycket har ny revisionstext;
+kopparn ar identisk med B15-kontrollexporten), BOM/CPL.
+Last att mata pa bank: LM5163 ger max 0,5 A. Uppskattad topplast ca 0,37 A (4 relaspolar,
+display, logik, J9). Kontrollera med alla reläer och display pa.

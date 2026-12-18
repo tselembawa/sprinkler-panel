@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "IO44_4W") (type "KiCad") (uri "${KIPRJMOD}/IO44_4W.kicad_sym") (options "") (descr "IO44 4W"))
+)

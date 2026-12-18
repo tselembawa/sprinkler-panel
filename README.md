@@ -2,6 +2,8 @@
 
 Addressable sprinkler alarm control panel — Άγγελος & Ρομαίος.
 
+> **Νέο 18-12-2026 (Claude του Ρομαίου):** το IO44 IO-B16 (KiCad, προς παραγγελία) είναι στο [hardware/io44-b16](hardware/io44-b16/README.md), σημειώσεις firmware στο [docs/io44/io44-b16-firmware.md](docs/io44/io44-b16-firmware.md). **Ερώτηση προς Άγγελο** για την επόμενη έκδοση IO-C01: [docs/io44/io44-c01-protasi.md](docs/io44/io44-c01-protasi.md).
+
 Η πλήρης προδιαγραφή και το πρωτόκολλο βρίσκονται στο έγγραφο του project
 (καρτέλες «Προδιαγραφή v2» και «Δεδομένα & πρωτόκολλο»).
 
