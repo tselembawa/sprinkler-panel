@@ -1,0 +1,1 @@
+M-A61 granskningskopia. Se LAS_MIG.md och Bandkabel.md. KiCad 10.0.8, fyllda zoner, ERC 0, DRC 0, schemaavvikelser 0, oanslutna 0. Extra lokal kontroll av VSYS redovisas separat.
