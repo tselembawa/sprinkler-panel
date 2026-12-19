@@ -1,0 +1,7 @@
+C1000-M rev M-A61 - slutlig beställningsversion 2026-12-16
+Innehåll:
+  KiCad/                 = ChatGPT:s granskade M-A61 (C1000-M_M-A61_KiCad_granskad.zip), oförändrad.
+  KiCad/C1000-M_M-A61_BOM_JLC.csv och _CPL_JLC.csv = beställningsfiler.
+  C1000-M_M-A61_forproduktionsgranskning_och_provplan_revD.pdf = gällande provplan (rev C ersatt).
+  DRC.txt, ERC.txt, LAS_MIG.md, Bandkabel.md = ChatGPT:s rapporter.
+Ersatta och ska inte användas: C1000-M_M-A61_KiCad.zip, provplan utan rev och rev B.

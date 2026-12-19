@@ -1,0 +1,13 @@
+IO44_IO-B17  •  2026-12-18
+Ny projektsymbol STM32G071CBT6 för U1. Rättad beskrivning och biblioteksreferens.
+KiCad 10.0.8. ERC och DRC med zonfyllning och jämförelse mellan schema och kort.
+Samtliga 189 nät i nätlistans nätdel är identiska före och efter rättningen.
+Kortfil, projektregler och monteringsfiler är byteidentiska med originalarkivets filer.
+Tillverkningsfiler behöver exporteras före beställning.
+
+Förtydligande till den bifogade originalrapporten om processorbytet
+Två programplatser garanterar inte avbrottsfri övervakning. Verifiera längsta
+övervakningsuppehåll vid radering, programmering och omstart. Prova även avbruten
+uppdatering och återställning på hårdvara. Slingkapaciteten återstår att verifiera.
+ST RM0444, tabell 9 och avsnitt 3.3.6
+https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32-bit-mcus-stmicroelectronics.pdf

@@ -1,0 +1,11 @@
+M-A61 granskningskopia. Se LAS_MIG.md och Bandkabel.md. KiCad 10.0.8, fyllda zoner, ERC 0, DRC 0, schemaavvikelser 0, oanslutna 0. Extra lokal kontroll av VSYS redovisas separat.
+C1000-M rev M-A62 (2026-12-18, Claude). Bas: granskad M-A61 (identisk kortfil). Förslag från Angelo (sprinkler-panel PR #3, io44-c01-svar.md).
+1. U301, U401, U501, U601: STM32G031C8T6 (C432205, 64 KB) -> STM32G071CBT6 (C432212, 128 KB / 36 KB RAM), LQFP-48 7x7.
+   Skäl: firmware cirka 30-40 KB ryms inte två gånger i 64 KB. 128 KB ger A/B-uppdatering utan att slingan blir blind.
+   Stiftkontroll mot ST Open Pin Data: alla använda stift har kvar sina funktioner (USART1 PA9/PA10, LPUART1, ADC PA0-PA7, SWD).
+   G071 har endast tillagda funktioner. Stift 6 heter VDD (VDDA intern). Stift 29/32 har UCPD1_DBCC1/2 (stängs av i firmware).
+   PA8/PB15 (lysdioder) har UCPD1_CC1/CC2 med dead-battery-Rd tills firmware sätter UCPD1_STROBE: ofarligt.
+   OBS beställning: STM32G071CBT6 (LQFP) - INTE STM32G071CBU6 (UFQFPN).
+2. Symbolen C1000:STM32G031C8T6 behålls (identisk stiftbild). Värde, LCSC och beskrivning ändrade i schema, kort och BOM.
+3. Koppar, placering och CPL-positioner oförändrade. Revision M-A62 i titelblock och tryck. BOM/CPL heter C1000-M_M-A62_*.
+4. Gerber måste exporteras igen (trycket har ny revisionstext). Kopparlagren blir identiska med M-A61.

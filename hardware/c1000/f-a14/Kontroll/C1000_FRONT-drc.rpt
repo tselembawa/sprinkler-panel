@@ -1,0 +1,38 @@
+** Drc report for C1000_FRONT.kicad_pcb **
+** Created on 2026-12-15T21:22:17 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 6 DRC violations **
+[lib_footprint_mismatch]: Footprint 'DORABO_DB2ER-5.08_1x04_P5.08mm_Horizontal_Drill1.7' does not match copy in library 'C1000'
+    Local override; warning
+    @(230.0000 mm, 148.0000 mm): Footprint J77
+[lib_footprint_mismatch]: Footprint 'IDC-Header_2x13_P2.54mm_Vertical' does not match copy in library 'C1000'
+    Local override; warning
+    @(57.2500 mm, 101.6000 mm): Footprint J1
+[lib_footprint_mismatch]: Footprint 'JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical' does not match copy in library 'C1000'
+    Local override; warning
+    @(250.0000 mm, 154.0000 mm): Footprint J79
+[lib_footprint_mismatch]: Footprint 'JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical' does not match copy in library 'C1000'
+    Local override; warning
+    @(268.0000 mm, 154.0000 mm): Footprint J80
+[lib_footprint_mismatch]: Footprint 'JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical' does not match copy in library 'C1000'
+    Local override; warning
+    @(180.0000 mm, 154.0000 mm): Footprint J76
+[lib_footprint_mismatch]: Footprint 'IDC-Header_2x07_P2.54mm_Vertical' does not match copy in library 'C1000'
+    Local override; warning
+    @(327.0000 mm, 104.0000 mm): Footprint J4
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

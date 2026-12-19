@@ -1,0 +1,34 @@
+(version 1)
+# JLCPCB 6-lager (F.Cu sig, In1 GND, In2 +3V3, In3 sig, In4 VSYS/GND, B.Cu sig) – minimivärden med marginal
+(rule "Spår min" (constraint track_width (min 0.127mm)))
+(rule "Avstånd koppar" (constraint clearance (min 0.127mm)))
+(rule "Via" (constraint via_diameter (min 0.45mm)) (constraint hole_size (min 0.2mm)))
+(rule "Ringvarv" (constraint annular_width (min 0.13mm)))
+(rule "Hål till hål, samma nät" (constraint hole_to_hole (min 0.254mm)))
+(rule "Hål till hål, olika nät" (condition "A.Net != B.Net") (constraint hole_to_hole (min 0.5mm)))
+(rule "Kant" (constraint edge_clearance (min 0.3mm)))
+(rule "Silk" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))
+
+# Högspänning (max ca 45 V DC). IPC-2221 B4 (yttre ledare med lödmask) kräver 0,13 mm.
+# Vi kräver 0,2 mm = nätklassen HV, så att autoroutern når IC-pinnar med 0,5 mm delning.
+(rule "HV ledare"
+  (condition "A.hasNetclass('HV') && !B.hasNetclass('HV')")
+  (constraint clearance (min 0.2mm)))
+# Undantag: padd mot padd på samma kapsel (0,5 mm delning) – tillverkarens benavstånd gäller.
+(rule "HV padd mot padd"
+  (condition "A.hasNetclass('HV') && A.Type == 'Pad' && B.Type == 'Pad'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "eFuse RTN-plan" (condition "A.NetName == '*RTN*' && B.NetName == 'GND'") (constraint clearance (min 0.25mm)))
+
+# Planlager: inga ledare (vior och zoner är tillåtna). Gäller från C-A43.
+(rule "Inga ledare i GND1 (In1)" (layer "In1.Cu") (constraint disallow track))
+# Undantag: fyra nät får ligga i In2 (+3V3-planet): LOOP1_TX, LOOP1_RX och REL6 (korta bitar vid MCU:n,
+# totalt ca 17 mm) och LOOP1_NRST (ca 150 mm, långsam reset-ledare till slinga 1). /2 MCU/NRST ligger inte
+# längre i In2 (C-A49). Planet är kontrollerat: alla +3V3-vior ligger i en sammanhängande yta.
+(rule "Inga ledare i PWR_3V3 (In2)" (layer "In2.Cu")
+  (condition "A.NetName != 'LOOP1_TX' && A.NetName != 'LOOP1_RX' && A.NetName != 'REL6' && A.NetName != 'LOOP1_NRST'")
+  (constraint disallow track))
+# In4 (från C-A48): VSYS-plan i tre band (överkanten från kraftsektionen till IO-kolumnen, IO-kolumnen
+# x 254-299 och slingornas boost-band y 222-258) och GND i resten. GND-planet på In1 är helt. Inga ledare i In4.
+(rule "Inga ledare i In4 (VSYS/GND-plan)" (layer "In4.Cu") (constraint disallow track))

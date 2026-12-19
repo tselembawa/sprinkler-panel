@@ -1,0 +1,12 @@
+C1000-Z (zonkort) – versionsserie Z-Axx. Produkt ARion C1000.
+Z-A01 (2026-12-11): första versionen. 10 zoner, 300 x 56 mm, 4 lager.
+- U5 TCA9535 (0x22-0x27 via DIP SW17), U2/U3 TLC5925 (zon 1-5 / 6-10), U1 SN74LVC3G17 buffrar SCK/LE/OE till nästa kort.
+- J1 IN / J2 UT, IDC 2x7 liggande, samma läge som C1000-F J4, samma stiftordning.
+- Knappar TS-1187A-B-A-B (C318884, Basic), bara diagonala plattor anslutna.
+- Kontroll: 0 avstånd, 0 hålavstånd, 0 oanslutna, 0 courtyard, 0 silk. BOM 13 rader / 68 komp.
+- Hör ihop med C1000-F F-A12 och C1000-M M-A57.
+- Inför serien: pröva 2 lager (prototyp Z-A01 = 4 lager).
+Z-A02 (2026-12-11): rättat efter KiCad-granskning av Z-A01 ( ingen ändring av koppar utom spårbredd): Z8_G 0,125 -> 0,127 mm; MPN/Note-fält i fotavtryck; U2/U3 OUT15 egna unconnected-nät; text CARD flyttad från H4; symboler 74LVC3G17/SW_DIP_x03 och fotavtryck SW_DIP_x03_DSHP03TSGET i biblioteken; schemat på 1,27 mm-rutnät.
+Z-A03 (2026-12-11): fotavtryck kontrollerade mot datablad. SW1–10 eget fotavtryck TS-1187A (4 plattor 1,0×0,75, ±3,0/±1,875, 1–1 och 2–2 interna byglar); U2/U3/U5 TSSOP-24 enligt TI PW0024A (1,5×0,45, spann 5,8); U1 VSSOP-8 enligt TI DCU0008A (0,85×0,30, spann 3,1). IDC 2×7, fiducial, DIP i C1000.pretty (DIP-bibliotekskopian var spegelvänd, rättad). Ingen omdragning. tools/fpfix.py körs efter pcbz.py. Rapport: C1000-Z_Z-A03_fotavtrycksgranskning.pdf.
+Z-A04 (2026-12-11): efter KiCad-granskning av Z-A03. DIP-fotavtrycksfilen saknade slutparentes, så biblioteket C1000 laddades inte (gav lib_footprint_issues/footprint_link_issues). Baksidans fotavtryck J1, J2, SW17 omskrivna till KiCads vändkonvention (lokal y speglad, orientering +180°); plattor och spår på samma plats, referenstexterna vridna 180°. CPL oförändrad (fysisk placering samma).
+- 2026-12-15: Note R17/R18 och rapporten rättade till 6,05 mA per lysdiod (var 5 mA). Ingen fysisk ändring, fortfarande Z-A04.

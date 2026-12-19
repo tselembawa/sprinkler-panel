@@ -1,0 +1,51 @@
+(footprint "MountingHole_2.7mm_M2.5"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(uuid "e61d3d42-aa26-42ce-ad5a-c9d0e4b32f13")
+	(property "Reference" "REF**"
+		(at 0 -3.5)
+		(layer "F.SilkS")
+		(hide yes)
+		(hide yes)
+		(hide yes)
+		(uuid "3e87a89d-0757-4a26-b323-a186aaa94805")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MountingHole_2.7mm_M2.5"
+		(at 0 3.5)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "005f154d-4392-4001-be65-19739a1a8813")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 2.95 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "1eda5eef-1f54-456c-974e-a991216ffd29")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 2.7 2.7)
+		(drill 2.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "d22c008e-438f-4839-ad51-b6398bd6cced")
+	)
+)

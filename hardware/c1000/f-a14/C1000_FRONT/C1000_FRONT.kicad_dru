@@ -1,0 +1,14 @@
+(version 1)
+# JLCPCB 4-lager, standard (ej avancerad) – minimivärden med marginal
+(rule "Spår min" (constraint track_width (min 0.127mm)))
+(rule "Avstånd koppar" (constraint clearance (min 0.127mm)))
+(rule "Via" (constraint via_diameter (min 0.45mm)) (constraint hole_size (min 0.2mm)))
+(rule "Ringvarv" (constraint annular_width (min 0.13mm)))
+(rule "Hål till hål" (constraint hole_to_hole (min 0.5mm)))
+(rule "Kant" (constraint edge_clearance (min 0.3mm)))
+(rule "Silk" (layer "?.Silkscreen") (constraint silk_clearance (min 0.15mm)))
+# Högspänning på kortet (max ca 45 V): 0,5 mm mellan V36/VSYS/39 V och logik
+(rule "HV avstånd"
+  (condition "A.hasNetclass('HV') && !B.hasNetclass('HV')")
+  (constraint clearance (min 0.5mm)))
+(rule "eFuse RTN-plan" (condition "A.NetName == '/RTN*'") (constraint clearance (min 0.2mm)))

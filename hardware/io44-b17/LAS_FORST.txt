@@ -1,0 +1,4 @@
+IO44 rev IO-B17 2026-12-18
+IO44_IO-B17/ = projekt med BOM_JLCPCB_B17.csv och CPL_JLCPCB_B17.csv
+Gerber saknas: exportera i KiCad 10 med F.Paste och B.Paste som IO44_IO-B17_Gerber_2026-12-18.zip
+Ersätter IO-B16.

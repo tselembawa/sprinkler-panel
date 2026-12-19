@@ -1,0 +1,25 @@
+Stift,Stiftnamn,Nät,Kopplas till,Passiva
+1,~INT,GND,"(matningsnät, 49 anslutningar)",
+2,A1,SDI_IN,J1.7 (IN (from C1000-F J4 / previous card)),
+3,A2,SCK_IN,U3.A2 (TLC5925IPWR); U1.GND (SN74LVC3G17DCUR); J1.5 (IN (from C1000-F J4 / previous card)),
+4,P00,LE_IN,U3.P00 (TLC5925IPWR); U1.SCL1 (SN74LVC3G17DCUR); J1.8 (IN (from C1000-F J4 / previous card)),
+5,P01,Z1_G,,D1 LED 0805 green
+6,P02,Z1_Y,,D2 LED 0805 yellow
+7,P03,Z1_R,,D3 LED 0805 red
+8,P04,Z2_G,,D4 LED 0805 green
+9,P05,Z2_Y,,D5 LED 0805 yellow
+10,P06,Z2_R,,D6 LED 0805 red
+11,P07,Z3_G,,D7 LED 0805 green
+12,GND,Z3_Y,,D8 LED 0805 yellow
+13,P10,Z3_R,,D9 LED 0805 red
+14,P11,Z4_G,,D10 LED 0805 green
+15,P12,Z4_Y,,D11 LED 0805 yellow
+16,P13,Z4_R,,D12 LED 0805 red
+17,P14,Z5_G,,D13 LED 0805 green
+18,P15,Z5_Y,,D14 LED 0805 yellow
+19,P16,Z5_R,,D15 LED 0805 red
+20,P17,,,
+21,A0,OE_IN,U3.A0 (TLC5925IPWR); U1.SCL2 (SN74LVC3G17DCUR); J1.9 (IN (from C1000-F J4 / previous card)),
+22,SCL,CH1,U3.A1 (TLC5925IPWR),
+23,SDA,REXT1,,R17 3.6k 1%
+24,VCC,+3V3,"(matningsnät, 24 anslutningar)",
