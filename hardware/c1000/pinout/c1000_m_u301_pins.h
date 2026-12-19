@@ -1,5 +1,5 @@
 /* c1000_m_u301_pins.h – genererad 2026-12-18 ur C1000-M kortfil. Ändra inte för hand. */
-/* U301 STM32G031C8T6. Format: PIN_<nät> = port, pinne. Se pinout/M_U301_STM32G031C8T6.csv för vad som sitter på nätet. */
+/* U301 STM32G071CBT6. Format: PIN_<nät> = port, pinne. Se pinout/M_U301_STM32G071CBT6.csv för vad som sitter på nätet. */
 #ifndef C1000_M_U301_PINS_H
 #define C1000_M_U301_PINS_H
 

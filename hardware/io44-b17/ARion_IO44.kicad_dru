@@ -1,0 +1,26 @@
+(version 1)
+(rule "Isolation extern 24 V och reläkontakter mot slingan/MCU (3 mm)"
+  (constraint clearance (min 3.0mm))
+  (condition "(A.NetName == '/AUX24_K1' || A.NetName == '/AUX24_K2' || A.NetName == '/AUX24_K3' || A.NetName == '/AUX24_K4' || A.NetName == '/AUXLED_A' || A.NetName == '/AUX_0V' || A.NetName == '/AUX_24V' || A.NetName == '/AUX_IN' || A.NetName == '/DIAG_LED_A' || A.NetName == '/K1_COM' || A.NetName == '/K1_NC' || A.NetName == '/K1_NO' || A.NetName == '/K2_COM' || A.NetName == '/K2_NC' || A.NetName == '/K2_NO' || A.NetName == '/K3_COM' || A.NetName == '/K3_NC' || A.NetName == '/K3_NO' || A.NetName == '/K4_COM' || A.NetName == '/K4_NC' || A.NetName == '/K4_NO' || A.NetName == '/OPT1_C' || A.NetName == '/OPT2_A' || A.NetName == '/OPT2_Z' || A.NetName == '/OPT3_A' || A.NetName == '/OUTLED_Z' || A.NetName == '/OUT_24V' || A.NetName == '/OUT_COD' || A.NetName == '/OUT_DIAG' || A.NetName == '/OUT_GNDIC' || A.NetName == '/OUT_IN' || A.NetName == '/OUT_IN0' || A.NetName == '/OUT_LED_A') && !(B.NetName == '/AUX24_K1' || B.NetName == '/AUX24_K2' || B.NetName == '/AUX24_K3' || B.NetName == '/AUX24_K4' || B.NetName == '/AUXLED_A' || B.NetName == '/AUX_0V' || B.NetName == '/AUX_24V' || B.NetName == '/AUX_IN' || B.NetName == '/DIAG_LED_A' || B.NetName == '/K1_COM' || B.NetName == '/K1_NC' || B.NetName == '/K1_NO' || B.NetName == '/K2_COM' || B.NetName == '/K2_NC' || B.NetName == '/K2_NO' || B.NetName == '/K3_COM' || B.NetName == '/K3_NC' || B.NetName == '/K3_NO' || B.NetName == '/K4_COM' || B.NetName == '/K4_NC' || B.NetName == '/K4_NO' || B.NetName == '/OPT1_C' || B.NetName == '/OPT2_A' || B.NetName == '/OPT2_Z' || B.NetName == '/OPT3_A' || B.NetName == '/OUTLED_Z' || B.NetName == '/OUT_24V' || B.NetName == '/OUT_COD' || B.NetName == '/OUT_DIAG' || B.NetName == '/OUT_GNDIC' || B.NetName == '/OUT_IN' || B.NetName == '/OUT_IN0' || B.NetName == '/OUT_LED_A') && B.NetName != '' && !(B.NetName == 'unconnected-*')"))
+(rule "Slingans matning 1-2 A"
+  (constraint track_width (min 0.7mm) (opt 1.0mm))
+  (condition "(A.NetName == '/LOOP_IN_V' || A.NetName == '/LOOP_OUT_V' || A.NetName == '/ISO_S' || A.NetName == '/VOR')"))
+(rule "Extern 24 V in"
+  (constraint track_width (min 1.0mm) (opt 1.5mm))
+  (condition "A.NetName == '/AUX_IN'"))
+(rule "Extern 24 V via kopparyta (U4 0,8 mm delning)"
+  (constraint track_width (min 0.5mm) (opt 0.5mm))
+  (condition "A.NetName == '/AUX_24V' || A.NetName == '/OUT_24V'"))
+(rule "Reläkontakter och 24 V till reläer (1 A)"
+  (constraint track_width (min 0.8mm) (opt 1.0mm))
+  (condition "A.NetName == '/K1_COM' || A.NetName == '/K2_COM' || A.NetName == '/K3_COM' || A.NetName == '/K4_COM' || A.NetName == '/K1_NC' || A.NetName == '/K2_NC' || A.NetName == '/K3_NC' || A.NetName == '/K4_NC' || A.NetName == '/K1_NO' || A.NetName == '/K2_NO' || A.NetName == '/K3_NO' || A.NetName == '/K4_NO' || A.NetName == '/AUX24_K1' || A.NetName == '/AUX24_K2' || A.NetName == '/AUX24_K3' || A.NetName == '/AUX24_K4'"))
+(rule "Avstand till M3-distanser"
+  (constraint hole_clearance (min 3.5mm))
+  (condition "A.Reference == 'H*' || B.Reference == 'H*'"))
+
+(rule "B7 Minimum drill outside small vias"
+ (condition "A.Type != 'Via' || A.Diameter != 0.5mm")
+ (constraint hole_size (min 0.30mm)))
+(rule "B7 U4 adjacent pads at 0.80 pitch"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'U4' && B.Reference == 'U4' && A.Pad_Number != '13' && B.Pad_Number != '13'")
+ (constraint clearance (min 0.20mm)))

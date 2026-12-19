@@ -1,0 +1,15 @@
+IO44 - IO-B17 (2026-12-18, Claude)
+Bas: ChatGPT:s granskade IO-B16 (IO44_B16_KiCad_granskad.zip). Förslag från Angelo (sprinkler-panel PR #3, io44-c01-svar.md).
+
+100. U1: STM32G031C8T6 (C432205, 64 KB) -> STM32G071CBT6 (C432212, 128 KB flash / 36 KB RAM), LQFP-48 7x7.
+     Skäl: firmware cirka 30-40 KB ryms inte i två platser i 64 KB. 128 KB ger A/B-uppdatering medan modulen
+     fortsätter att övervaka sina ingångar.
+     Stiftkontroll mot ST Open Pin Data, alla 44 använda stift: varje funktion som används finns kvar
+     (USART1 PA9/PA10/PA12-DE, LPUART1 PB10/PB11/PB12, ADC PA0-PA7, SWD PA13/PA14). G071 har endast tillagda funktioner.
+     Stift 6 heter VDD (VDDA intern), stift 29/32 har även UCPD1_DBCC1/2 (stängs av i firmware).
+     OBS beställning: STM32G071CBT6 (LQFP) - INTE STM32G071CBU6 (UFQFPN).
+101. Symbolen IO44_4W:STM32G031C8T6 behålls (identisk stiftbild). Värde, MPN och LCSC ändrade i schema, kort, BOM och CPL.
+102. Revision IO-B17 i schema och baksidestryck.
+
+Koppar och placering oförändrade från IO-B16. Gerber måste exporteras igen (ny revisionstext på baksidan)
+och med F.Paste och B.Paste (saknades i B16-exporten; kortet monteras på båda sidor).

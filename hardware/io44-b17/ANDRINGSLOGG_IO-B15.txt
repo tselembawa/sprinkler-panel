@@ -1,0 +1,28 @@
+IO44 - IO-B15 (2026-12-18, Claude)
+Bas: ChatGPT:s IO44_IO-B14 (KiCad-prototyp 2026-12-17). Syfte: ett enda kort som JLC monterar helt,
+utan PS1-dotterkort och utan handlodning.
+
+80. PS1 (SIP3-plats for dotterkortet PS1_B14) borttagen ur schema, kort, BOM och CPL.
+    Dotterkortet PS1_B14 behovs inte langre.
+81. LM5164-matningen ritad direkt pa IO44 vid gamla PS1-platsen (x 52-66, y 98-110):
+    U14 LM5164DDAR (C477928), L1 Sunlord SWPA5040S330MT 33 uH, Isat 1,3 A (C86618),
+    C57 1u 100V 1206 (C70463), C58 2,2n BST (C1604), C59 22u 16V 1210 (C55530),
+    C60 3,3n (C1613), C61 220p C0G (C27675), R159 1M / R160 100k (EN, start ca 16,5 V),
+    R161 40,2k (RON, ca 310 kHz, C12447), R162 150k / R163 47k (Vut = 1,2 x (1+150/47) = 5,03 V),
+    R164 200k 1206, 200 V (rippelinjektion SW-RAMP, C37862).
+    Kopplingen foljer ChatGPT:s PS1_B14-schema (typ 3-rippelinjektion). Andrade varden:
+    158k/49,9k -> 150k/47k (vanliga delar, 5,03 V), 41,2k -> 40,2k, 210k 0603 -> 200k 1206 (spanningsmarginal).
+    XAL6060 (Coilcraft, finns ej hos JLC) -> Sunlord SWPA5040S 5 x 5 mm.
+82. C2 (10u 100V, ingang) flyttad till baksidan under U14/C57. C3 (22u, utgang) flyttad intill L1.
+83. Ledare: +5V norrut (B.Cu x 57,25), osterut (via 64,0/107,05) och soderut (till D31) ateranslutna.
+    VIN_24V fran C1.1 till C57/U14. Tva GND-vior i U14:s jordpad (kraver "epoxy filled & capped", redan valt).
+84. Nya fotavtryck i IO44_4W.pretty: IO44_HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm (fran PS1_B14),
+    IO44_L_Sunlord_SWPA5040S (land enligt Sunlord: gap 2,3, pad 1,4 x 4,2 mm). PS1_B14_SIP3 borttaget.
+85. U13 TPS22917LDBVR fick LCSC C3235537 (OBS: bara ca 100 i lager vid kontroll).
+86. Revision IO-B15 i schema och baksidestryck.
+
+Kontroll (Claude): 189/189 nat anslutna, alla vinklar 0/45/90, avstand OK (0 traffar),
+inga overlappande courtyards for nya/flyttade delar. BOM 247 delar = CPL 247 delar, alla med LCSC.
+ATT GORA FOR ChatGPT: oppna i KiCad 10, uppdatera kort fran schema (F8) och kontrollera att inget andras,
+fyll zoner (B), ERC/DRC, exportera Gerber + borr + CPL. Kopparn ar andrad: B14:s filer galler inte.
+Ofarandrat fran B14: U13-displaybrytaren och SERVICE_BTN-dubbelfunktionen (galler Angelos program).

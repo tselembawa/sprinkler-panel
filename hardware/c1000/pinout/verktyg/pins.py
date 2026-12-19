@@ -1,5 +1,5 @@
 import re,sys,csv,collections
-sys.path.insert(0,'/home/claude/m59b')
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import fps
 def padinfo(B):
     out=[]

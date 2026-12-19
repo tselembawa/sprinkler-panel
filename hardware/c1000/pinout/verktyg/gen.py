@@ -1,8 +1,8 @@
 import re,os,csv,collections
 from pins import load
-B='/home/claude/sprinkler-panel/hardware/c1000/'
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); B=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))+'/'
 OUT=B+'pinout/'; os.makedirs(OUT,exist_ok=True)
-boards={'M':B+'m-a61/KiCad/C1000.kicad_pcb','F':B+'f-a14/C1000_FRONT/C1000_FRONT.kicad_pcb','Z':B+'z-a04/C1000_Z/C1000_Z.kicad_pcb'}
+boards={'M':B+'m-a62/KiCad/C1000.kicad_pcb','F':B+'f-a14/C1000_FRONT/C1000_FRONT.kicad_pcb','Z':B+'z-a04/C1000_Z/C1000_Z.kicad_pcb','IO44':B+'../io44-b17/ARion_IO44.kicad_pcb'}
 clean=lambda s:re.sub(r'_\d+$','',s)
 PASS=('R','C','L','FB','TP','D','LED','H','FID','JP')
 def peers(nets,n,ref):
@@ -23,7 +23,7 @@ def direction(n,nets,ref):
     for r,num,fn,v in nets[n]:
         if r==ref or not re.match(r'^U\d',r): continue
     return ''
-md=['# ARion C1000 – stiftlistor för firmware','','Genererat 2026-12-18 ur kortfilerna (M-A61, F-A14, Z-A04). Nätnamn = schemats namn. "Kopplas till" visar IC/kontaktstift på samma nät; "Passiva" visar motstånd/kondensatorer (t.ex. pull-up/pull-down).','']
+md=['# ARion C1000 – stiftlistor för firmware','','Genererat 2026-12-18 ur kortfilerna (M-A62, F-A14, Z-A04). Nätnamn = schemats namn. "Kopplas till" visar IC/kontaktstift på samma nät; "Passiva" visar motstånd/kondensatorer (t.ex. pull-up/pull-down).','']
 for b,p in boards.items():
     D,N=load(p)
     mcus=sorted([r for r in D if D[r][0].startswith(('STM32','TCA9535','TLC5925'))],key=lambda r:(D[r][0],r))
