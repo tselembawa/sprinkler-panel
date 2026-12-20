@@ -1,0 +1,9 @@
+﻿R,C,A,Mellan,B
+R366,C366,/3 Slinga1/L1_A_A,Net-(C366-Pad1),/3 Slinga1/L1_B_A
+R383,C383,/3 Slinga1/L1_A_B,Net-(C383-Pad1),/3 Slinga1/L1_B_B
+R466,C466,/4 Slinga2/L2_A_A,Net-(C466-Pad1),/4 Slinga2/L2_B_A
+R483,C483,/4 Slinga2/L2_A_B,Net-(C483-Pad1),/4 Slinga2/L2_B_B
+R566,C566,/5 Slinga3/L3_A_A,Net-(C566-Pad1),/5 Slinga3/L3_B_A
+R583,C583,/5 Slinga3/L3_A_B,Net-(C583-Pad1),/5 Slinga3/L3_B_B
+R666,C666,/6 Slinga4/L4_A_A,Net-(C666-Pad1),/6 Slinga4/L4_B_A
+R683,C683,/6 Slinga4/L4_A_B,Net-(C683-Pad1),/6 Slinga4/L4_B_B

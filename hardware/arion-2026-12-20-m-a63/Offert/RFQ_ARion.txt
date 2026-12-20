@@ -1,0 +1,10 @@
+ARion — Request for quotation only / 20 December 2026
+
+Please quote fully assembled prototype boards, including all populated SMD and through-hole parts, connectors and relays.
+M-A63: 2 pcs, 6 layers, 918 placements/board
+IO-C12: 10 pcs, 4 layers, 233 placements/board
+F-A14: 2 pcs, 4 layers, 82 placements/board
+Z-A04: 2 pcs, 4 layers, 68 placements/board
+Total: 16 boards, 4,466 placements before assembly attrition.
+Use the supplied revision-specific Gerber, BOM and CPL files. Confirm purple solder mask, ENIG, via filling requirements, black terminal blocks, mounting orientation, THT assembly feasibility and mechanical clearances before release. Confirm stock and sourcing for all parts, including the items in the Global Sourcing file, with required attrition. Do not substitute any component without written approval. Quote mating plugs separately as listed. Please provide PCB, assembly, components, sourcing, tooling and shipping costs, lead times and any minimum quantities. Confirm panelization and DFM exceptions.
+This is an RFQ only. Do not start production or charge payment.
