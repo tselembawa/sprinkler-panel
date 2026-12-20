@@ -1,0 +1,54 @@
+(footprint "Fiducial_1mm_Mask2mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(uuid "47f9c571-a323-4ea8-8a74-81c1eada2df4")
+	(descr "Referenspunkt för automatisk montering")
+	(property "Reference" "REF**"
+		(at 0 -2)
+		(layer "F.SilkS")
+		(hide yes)
+		(hide yes)
+		(hide yes)
+		(uuid "af063ae3-c15a-49de-9cef-6c17df8bd5cd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fiducial_1mm_Mask2mm"
+		(at 0 2)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d6fbdb9d-5588-4870-9832-ac05d55003ac")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd board_only exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 1.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "036832bd-9a7f-4b3d-b914-37b0b9c6a801")
+	)
+	(pad "" smd circle
+		(at 0 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0.5)
+		(clearance 0.5)
+		(uuid "cb763532-d272-42a8-9fb3-7f095653e1f7")
+	)
+	(embedded_fonts no)
+)

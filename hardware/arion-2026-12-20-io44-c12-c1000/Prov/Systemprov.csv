@@ -1,0 +1,15 @@
+﻿Prov;Registrera;Kontrollpunkt;Kort-ID;Firmware;Datum;Mätfil;Resultat;Avvikelse;Ansvarig
+Vila och väckning;U × I, PB5, LED och larmstatus;30 s timeout utan förlust av indikering;;;;;Ej provat;;
+Reläer K1–K4;Spolström, tillslag och verkliga kontakter;Kontrollera även vid låg spänning och värme;;;;;Ej provat;;
+J5 öppen och belastad;AUX, OUT_FB, D47 och lastström;Separera spänningsindikering från lastfunktion;;;;;Ej provat;;
+Isolator båda håll;VGS, K5, ström, fel, startförsök;Återställning och bibehållen larmväg;;;;;Ej provat;;
+Kabelbrott nära, mitt, fjärr;U min och berörda enheter;Prova varje ledare och par vid dimensionerande last;;;;;Ej provat;;
+Fel på A/B;Strömbegränsad felmodell, temperatur och kommunikation;K5, kabel, avslutningar och båda ändar;;;;;Ej provat;;
+Lokal kraft bortfaller;Berörda laster och signaler;Dokumentera felindikering och återgång;;;;;Ej provat;;
+Fyra ringar;Per ring V, A, kommunikationsfel, aktiveringar;Projektgräns 20 V och 1,2 A, marginalmål 22 V;;;;;Ej provat;;
+Nät bort och åter;VSYS, R149, R114 och temperatur;Följ laddström, återgång och reglerstabilitet;;;;;Ej provat;;
+Batteri;Vila, larm, frånslag och återladdning;Verifiera dimensionerande reservtid för produktrollen;;;;;Ej provat;;
+Front och zon;5 V, adress, indikering, returdata;Prova bruten bandkabel och sista zon;;;;;Ej provat;;
+Processorfel;WDI, SYSFEL_N, SYSFEL_Q och indikering;Verifiera oberoende systemfel;;;;;Ej provat;;
+Termik;F2 U4 PTC plint och kylfläns;Mät i kapsling, kontrollera komponentgränser;;;;;Ej provat;;
+Larm under fel;Tid, händelselogg och överföring;Alla nödvändiga funktioner enligt fastställd matris;;;;;Ej provat;;

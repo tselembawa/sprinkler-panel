@@ -1,0 +1,3 @@
+ENGINEERING REVIEW ONLY. HOLD FOR APPROVAL. ENIG. Prototype • 128 × 100 mm • 4 layers • 1.6 mm • purple mask • white silk • assembly on both sides including through-hole. Require resin filled and copper capped vias (POFV) for via-in-pad, drill sizes 0.25 and 0.30 mm. Confirm DFM and placement before manufacture. Loose plugs separately supplied. Confirm stock and any proposed substitutions.
+
+K1 to K4 are through-hole relays fitted separately by customer. Leave all eight holes per relay empty. No substitution.

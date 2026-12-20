@@ -1,0 +1,32 @@
+Drill report for ARion_IO44.kicad_pcb
+Created on 2026-12-20T09:49:55
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'ARion_IO44-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.250mm  0.0098"  (45 holes))
+    T2  0.300mm  0.0118"  (681 holes))
+    T3  0.762mm  0.0300"  (11 holes))
+    T4  0.800mm  0.0315"  (4 holes))
+    T5  1.000mm  0.0394"  (56 holes))
+    T6  1.100mm  0.0433"  (8 holes))
+    T7  1.700mm  0.0669"  (40 holes))
+
+    Total plated holes count 845
+
+
+Drill file 'ARion_IO44-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  0.991mm  0.0390"  (3 holes))
+    T2  3.200mm  0.1260"  (4 holes))
+
+    Total unplated holes count 7

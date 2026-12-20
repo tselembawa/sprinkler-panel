@@ -1,0 +1,7 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid bcf9ab9e-2829-4fef-9946-7a6814e2b731) (paper "A3")
+(title_block (title "C1000_FRONT") (date "2026-12-10") (rev "F-A14") (company "ARion") (comment 1 "ARio C1000") (comment 2 "Prototyp - ej certifierad brandlarmsutrustning"))
+(lib_symbols)
+(sheet (at 30.0000 40.0000) (size 60.0000 30.0000) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (fields_autoplaced yes) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid ba8834e7-41e5-4493-8968-ced2004a7ba9) (property "Sheetname" "1 Front" (at 30.0000 39.3000 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "front.kicad_sch" (at 30.0000 70.6000 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "C1000_FRONT" (path "/bcf9ab9e-2829-4fef-9946-7a6814e2b731" (page "2")))))
+(text "Eget kretskort. Kopplas till C1000 via bandkabel." (exclude_from_sim no) (at 30 90 0) (effects (font (size 1.5 1.5)) (justify left top)) (uuid 3a57595e-c469-4fae-b9e4-725be4361c89))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

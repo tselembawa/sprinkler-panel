@@ -1,0 +1,35 @@
+
+C-A60 (2026-12-10, tidigare arbetsnamn C-A58): närvarosensor + ljussensor för stora skärmen.
+- U79 TCA9535 0x21 (INT -> DOOR_INT), P00 = PIR via R81 1k, R82 100k neddrag, C80 100nF.
+- J79 JST XH 3P (C144394): PIR HC-SR501/AM312, 1=+5V 2=OUT 3=GND.
+- J80 JST XH 5P (C157991): GY-302 BH1750, 1=3V3 2=GND 3=SCL 4=SDA 5=ADDR (hög, 0x5C). Tillval.
+- J77 -> DORABO DB2ER-5.08-4P-BK svart (C430443).
+- Omdraget helt. Kontroll: 0 avstånd / 0 oanslutna / 0 courtyard. BOM 22 rader, 82 komp.
+- Städning 2026-12-09: 21 nät omdragna kortare (totalt 6194 -> ca 5940 mm, 219 -> 211 vior). Kontroll 0/0/0.
+- 2026-12-10: J4 (zonkort) vriden 90° till (327,104) så flatkabeln går rakt ner; omdraget lokalt. Kontroll 0/0/0.
+C-A61 (2026-12-10): Ø24-hålet för brandnyckeln borttaget (nyckeln valfritt på skåpet, kabel till J77). Ingen omdragning. Kontroll 0/0/0.
+- 2026-12-10: 220 av 240 sneda ledare uträtade till 0/45/90°. Kontroll 0/0/0.
+
+=== NY VERSIONSSERIE 2026-12-10 ===
+Frontkortet har egen serie F-Axx (huvudkortet C1000-M har M-Axx).
+F-A11 (= tidigare F-A01, C-A61) = senaste frontkortet, 11:e versionen. Kortnamn C1000-F. Hör ihop med huvudkort M-A57.
+
+F-A12 (2026-12-10): rättelser efter KiCad 10.0.8-granskning (DRC 6 fel/37 varn.):
+- DSPI_MOSI omdragen runt LCD-hålet H1 (hålavstånd 0,25 mm). FB3 0,125 -> 0,127 mm. Två lösa spårbitar (I2C2_SCL, LED_OE_N) borttagna.
+- Alla texter på B.SilkS speglade. LCD-hål H5..H8 board_only (hörnhål H1..H4). Oanslutna stift J1 10/14/16/23, U24 OUT11-15 har egna unconnected-nät.
+- Conn_01x03/05 tillagda i C1000.kicad_sym. J77 tillverkare DORABO. Textflytt FROM C1000 / TO ZONE CARDS, LIGHT.
+- J1 = J1352 (M-A57) stift för stift kontrollerat. Hör ihop med M-A57.
+- Egen kontroll: 0 avstånd (inkl. hålavstånd NPTH 0,25), 0 oanslutna, 0 courtyard, 0 silk.
+
+F-A13 (2026-12-15): efter extern granskning (C1000_Kontroll_CA55_FA12_ZA04).
+- J77 (DORABO DB2ER-5.08-4P, C430443): borr 1,4 -> 1,5 mm, samma som alla plintar på C1000-M. Plattor oförändrade (ring 0,29 mm).
+- Anteckning i front-schemat: kedjan är 32 + 32 x antal zonkort bitar (inte 16); U24 har 11 anslutna utgångar (EK0-EK10), inte 8.
+- Kontroll: avstånd 0, hål 0, oanslutna 0, courtyard 0, silk 0. Hör ihop med C1000-M rev M-A57 och C1000-Z rev Z-A04.
+
+C1000-F rev F-A14 (2026-12-15), från F-A13. Enligt ändringsuppdrag (ChatGPT-granskning MA57/FA13/ZA04).
+1. J77 DORABO DB2ER-5.08-4P: PTH 1,70 mm färdigt hål, pad 2,10 x 3,60 mm. Fotavtryck C1000:DORABO_DB2ER-5.08_1x04_P5.08mm_Horizontal_Drill1.7 (samma som M-A58).
+2. Biblioteksvarningar (15): alla berörda fotavtryck i projektets C1000.pretty (monteringshål, fiducial, D_SOD-323, JST XH 3/4/5, IDC 2x13, IDC 2x07, DORABO).
+   Baksidans fotavtryck (J1, J4, J76, J77, J79, J80) omskrivna till KiCads vändkonvention (som Z-A04). Plattor, hål och spår på samma plats; referenstexter på baksidan vridna 180°.
+   VERKLIGT FEL HITTAT: D77/D78 (SOD-323) hade plattorna vridna 90° mot kapseln (0,45 mm längs kroppen i stället för 0,60). Rättat: plattorna följer kapseln.
+3. ERC rutnät (11): J77, D77, D78 med ledningar och etiketter flyttade till 1,27 mm-rutnätet (högst 0,55 mm). Nätlistan oförändrad.
+Kontroll: avstånd 0, hål 0, oanslutna 0, lösa vior 0, courtyard 0, silk 0. Schema mot kort: 82 symboler, 0 avvikelser. CPL oförändrad.

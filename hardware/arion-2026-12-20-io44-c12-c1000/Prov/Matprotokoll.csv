@@ -1,0 +1,22 @@
+﻿Prov;Mål VIN (V);Tid;Kort-ID;C1000-ID;Firmware;Instrument;VIN (V);Iin (mA);Pin (mW);AUX (V);I AUX (A);J5 (V);I J5 (A);OUT_FB (V);D47;VGS (V);K5 läge;Bryttid (ms);Återstart (ms);Omgivning (°C);U4 (°C);F2 (°C);Kurvfil;Anmärkning
+Vila;20;;;;;;;;;;;;;;;;;;;;;;;
+Vila;24;;;;;;;;;;;;;;;;;;;;;;;
+Vila;39,3;;;;;;;;;;;;;;;;;;;;;;;
+Ett relä;20;;;;;;;;;;;;;;;;;;;;;;;
+Ett relä;24;;;;;;;;;;;;;;;;;;;;;;;
+Ett relä;39,3;;;;;;;;;;;;;;;;;;;;;;;
+Alla fyra reläer;20;;;;;;;;;;;;;;;;;;;;;;;
+Alla fyra reläer;24;;;;;;;;;;;;;;;;;;;;;;;
+Alla fyra reläer;39,3;;;;;;;;;;;;;;;;;;;;;;;
+Display + J9 + sändning;20;;;;;;;;;;;;;;;;;;;;;;;
+Display + J9 + sändning;24;;;;;;;;;;;;;;;;;;;;;;;
+Display + J9 + sändning;39,3;;;;;;;;;;;;;;;;;;;;;;;
+Samtliga aktiva;20;;;;;;;;;;;;;;;;;;;;;;;
+Samtliga aktiva;24;;;;;;;;;;;;;;;;;;;;;;;
+Samtliga aktiva;39,3;;;;;;;;;;;;;;;;;;;;;;;
+J5 av, öppen last;;;;;;;;;;;;;;;;;;;;;;;;
+J5 av, verklig last;;;;;;;;;;;;;;;;;;;;;;;;
+J5 på, verklig last;;;;;;;;;;;;;;;;;;;;;;;;
+Isolator frånslag;;;;;;;;;;;;;;;;;;;;;;;;
+Isolator återstart i vila;;;;;;;;;;;;;;;;;;;;;;;;
+Samtidig last, termiskt stabil;;;;;;;;;;;;;;;;;;;;;;;;

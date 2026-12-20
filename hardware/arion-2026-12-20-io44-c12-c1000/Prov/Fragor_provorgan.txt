@@ -1,0 +1,11 @@
+Underlag för förhandsbedömning hos prov- och certifieringsorgan
+
+Vi utvecklar C1000 och IO44 för övervakning av sprinklerdrift och fel. I första produktrollen förutsätts en separat direkt väg för sprinklerbrandlarm från givare till godkänd brandlarmscentral. Vi vill även utreda en framtida brandlarmscentral på samma plattform.
+
+1. Vilka krav enligt slutlig SBF 120:9, tillämplig SS-EN 12845 och övriga standarder träffar fristående indikering, föreskriven övervakning, vidarekoppling av fel och eventuell styrning? Vilka signaler kräver oberoende väg, övervakning och reservkraft?
+2. När omfattas central, lokalt matade utgångar, I/O och isolator av harmoniserade produktstandarder och vilka utgåvor, certifikat och svenska kompletteringar ska användas?
+3. Hur ska bortfall räknas vid ett fel i signalvägen för ett elektronikkort med fyra ingångar, fyra reläer, två RS-485-gränssnitt, gemensam processor, 5 V och separat AUX? Hur hanteras en gemensam kabelskada, strömförsörjning och antal anslutna punkter?
+4. Vilka prov krävs för maximal längd, last, adresser, batteridrift, återstart, uppdatering, systemfel, systemkompatibilitet, EMC och klimat? Vilka omprov krävs efter ändring av firmware eller relä?
+5. Kan de föreslagna externa termineringarna ingå i en certifierad konfiguration, och vilka mekaniska, elektriska och termiska skydd behöver då ingå?
+
+Vi önskar en skriftlig bedömning, provmatris, provexemplarsantal och offert per produktroll.

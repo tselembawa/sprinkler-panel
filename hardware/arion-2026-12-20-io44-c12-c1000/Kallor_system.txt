@@ -1,0 +1,19 @@
+Svenska krav och produktroller
+https://www.sbsc.se/tydligare-ansvar-och-certifiering-for-sprinklerforetag/
+https://www.brandskyddsforeningen.se/webbshop/normer-och-regelverk/sprinklersystem-regler-och-standard/
+https://www.brandskyddsforeningen.se/globalassets/normer-och-riktlinjer/enorm/regelverk/sbf-110-8-regler-for-brandlarm.pdf
+https://www.brandskyddsforeningen.se/normer-och-regelverk/revideringar/
+https://www.ri.se/sv/brandsakerhet/tjanster/certifiering-av-brandlarmsystem-enligt-byggproduktforordningen-cpr-och
+https://www.boverket.se/sv/byggande/byggprodukter2/ditt-ansvar-som-byggherre/produktdokumentation/
+https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-brand/brandskydd/ss-en-54-132017a12020/
+https://www.sis.se/produkter/miljo-och-halsoskydd-sakerhet/skydd-mot-brand/brandskydd/ssen54172006/
+Komponenter, gränssnitt och kabel
+https://components.omron.com/eu-en/sites/components.omron.com.eu/files/datasheet_pdf/K020-E1.pdf
+https://www.ti.com/lit/ds/symlink/tps22917.pdf
+https://www.ti.com/lit/ds/symlink/ina240.pdf
+https://www.ti.com/product/THVD2410
+https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4013.pdf
+https://www.vishay.com/docs/50050/lto50.pdf
+https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf
+https://datasheet.prysmian.com/pdf/datasheet/en-GB/312420/GB00_FP200GOLD
+Kallor.csv innehåller ärvda artikelkällor och katalogposter. Saknade verifieringar markeras i rapport och artikelunderlag. Slutlig SBF 120:9 och hela EN-standarderna har inte granskats. Kontrollera aktuell utgåva, kravställare och provorgan före fastställande.

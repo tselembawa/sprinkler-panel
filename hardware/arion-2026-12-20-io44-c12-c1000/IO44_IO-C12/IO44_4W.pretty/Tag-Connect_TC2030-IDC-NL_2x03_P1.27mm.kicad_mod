@@ -1,0 +1,226 @@
+(footprint "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Tag-Connect TC2030-IDC-NL / TC2030-CTX-NL, 6 kontaktytor utan pasta, 3 NPTH Ø0,991 mm. Ingen komponent monteras.")
+	(tags "tag connect swd")
+	(property "Reference" "REF**"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "3ed31350-dbb7-4408-8a34-8793a452a45b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TC2030-NL SWD"
+		(at 0 3.8 0)
+		(layer "F.Fab")
+		(uuid "27408679-298e-40f3-810c-f026d872b63d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Footprint" "IO44_4W:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "44969251-b1e9-452d-b9cb-ef6d2872f537")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.tag-connect.com/wp-content/uploads/bsk-pdf-manager/TC2030-CTX_1.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9900e50d-f82d-4d2d-89a4-6e721f1e9364")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "SWD-yta för ST-LINK via Tag-Connect. Monteras inte."
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "12c170d6-cc76-4fa8-b832-62908ba15b15")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(fp_text user "ARion PROG"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "893e8e92-81c6-4071-9578-4d394238bdbe")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.02 1.2850000000000001)
+		(end -2.02 0.335)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0f9a61ee-b055-41de-84b9-0ddceccfdfa6")
+	)
+	(fp_line
+		(start -3.0 -1.5)
+		(end 3.0 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a20c6f89-48f6-4c59-8b93-94fb957906a6")
+	)
+	(fp_line
+		(start 3.0 -1.5)
+		(end 3.0 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "84be987e-e8aa-4e67-b966-cff8af3888d8")
+	)
+	(fp_line
+		(start 3.0 1.5)
+		(end -3.0 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "dfe2a895-c0e4-4e2e-bbce-7fe453b59624")
+	)
+	(fp_line
+		(start -3.0 1.5)
+		(end -3.0 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "df5255d9-3525-4c1f-baf8-8767af9906f8")
+	)
+	(fp_line
+		(start -3.3 -1.8)
+		(end 3.3 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c99681d0-a47d-40a4-a771-0bd8ae9afd05")
+	)
+	(fp_line
+		(start 3.3 -1.8)
+		(end 3.3 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8f440cc5-648d-42c8-bc44-829c023551f9")
+	)
+	(fp_line
+		(start 3.3 1.8)
+		(end -3.3 1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a3971a23-2d5f-4bf9-a097-77dff87f8502")
+	)
+	(fp_line
+		(start -3.3 1.8)
+		(end -3.3 -1.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ef2e45a4-03b7-4a96-9b9c-17f59da453b1")
+	)
+	(pad "1" smd circle
+		(at -1.27 0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "9270446d-3331-47e7-b8b2-9ec7abd7d56b")
+	)
+	(pad "2" smd circle
+		(at -1.27 -0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "b6225453-0257-4c61-870d-5b52acca0f0d")
+	)
+	(pad "3" smd circle
+		(at 0 0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "a1925c74-caf8-4121-ba4f-f265bf18baa2")
+	)
+	(pad "4" smd circle
+		(at 0 -0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "eebb9dac-d453-462b-906e-aa50b21bf0e5")
+	)
+	(pad "5" smd circle
+		(at 1.27 0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "f024844f-1150-4b29-b461-43952292c372")
+	)
+	(pad "6" smd circle
+		(at 1.27 -0.635)
+		(size 0.7874 0.7874)
+		(layers "F.Cu" "F.Mask")
+		(uuid "0d81ee55-73c9-41f5-bafa-9f53f25c1d02")
+	)
+	(pad "" np_thru_hole circle
+		(at 2.54 -1.016)
+		(size 0.9906 0.9906)
+		(drill 0.9906)
+		(layers "*.Cu" "*.Mask")
+		(uuid "0bbe7e42-39b4-4727-9a26-dec4be74cc74")
+	)
+	(pad "" np_thru_hole circle
+		(at 2.54 1.016)
+		(size 0.9906 0.9906)
+		(drill 0.9906)
+		(layers "*.Cu" "*.Mask")
+		(uuid "aab5317d-7b19-4b1b-9241-0690b6e89ff9")
+	)
+	(pad "" np_thru_hole circle
+		(at -2.54 0)
+		(size 0.9906 0.9906)
+		(drill 0.9906)
+		(layers "*.Cu" "*.Mask")
+		(uuid "4533e6f8-326a-4c16-9203-3741331c8248")
+	)
+	(embedded_fonts no)
+)
