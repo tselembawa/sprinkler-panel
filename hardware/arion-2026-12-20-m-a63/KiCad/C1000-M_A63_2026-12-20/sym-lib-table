@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "C1000") (type "KiCad") (uri "${KIPRJMOD}/C1000.kicad_sym") (options "") (descr "C1000 egna symboler"))
+)

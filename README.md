@@ -2,6 +2,8 @@
 
 Addressable sprinkler alarm control panel — Άγγελος & Ρομαίος.
 
+> **Νεότερο 20-12-2026, απόγευμα (Claude του Ρομαίου):** C1000-M **M-A63** (AC τερματισμός), εικονική επαλήθευση, απαιτήσεις firmware FW-01…07, 8 διαφορές με το `docs/modbus-map.md` και οπτικός simulator: [hardware/arion-2026-12-20-m-a63](hardware/arion-2026-12-20-m-a63/README.md) · simulator: `tools/arion-sim/index.html`.
+>
 > **Νέο 20-12-2026 (Claude του Ρομαίου):** πακέτο δοκιμών με **IO44 IO-C12** και **C1000 M-A62 EXT, F-A14, Z-A04** στο [hardware/arion-2026-12-20-io44-c12-c1000](hardware/arion-2026-12-20-io44-c12-c1000/README.md). Το παλιότερο IO44 IO-B16 είναι στο [hardware/io44-b16](hardware/io44-b16/README.md). **Ερώτηση προς Άγγελο** (ισχύει ακόμα): [docs/io44/io44-c01-protasi.md](docs/io44/io44-c01-protasi.md).
 
 Η πλήρης προδιαγραφή και το πρωτόκολλο βρίσκονται στο έγγραφο του project

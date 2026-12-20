@@ -1,0 +1,11 @@
+﻿Fall;K1-K4_mA;ReläLED_mA;K5_mA;O5_inkl_LED_mA;3V3_inkl_LDO_mA;Display_mA;Övrigt_mA;Summa_mA;Marginal_mA;Status
+Vila (konservativ RX-budget);0;0;0;0;50;0;2;52;348;Inom modellbudget
+4 relä + O5 100 mA, RX;165;14;0;103;50;0;2;334;66;Inom modellbudget
+4 relä + O5 100 mA, TX;165;14;0;103;120;0;2;404;-4;Över modellbudget
+4 relä + O5 100 mA, K5, RX;165;14;56;103;50;0;2;390;10;Inom modellbudget
+4 relä + O5 100 mA, K5, TX;165;14;56;103;120;0;2;460;-60;Över modellbudget
+Alla samtidigt;165;14;56;103;120;205;2;665;-265;Över modellbudget
+4 relä + O5 40 mA, TX;165;14;0;43;120;0;2;344;56;Inom modellbudget
+4 relä + O5 40 mA, K5, RX;165;14;56;43;50;0;2;330;70;Inom modellbudget
+4 relä + O5 40 mA, K5, TX;165;14;56;43;120;0;2;400;0;Inom modellbudget
+4 relä + display, RX, O5 av;165;14;0;0;50;205;2;436;-36;Över modellbudget

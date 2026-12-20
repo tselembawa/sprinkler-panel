@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARion testsimulator</title>
+<meta name="claude:search" content="Interaktiv testsimulator för en adresserbar sprinklerövervakningscentral med en slinga av I/O-moduler. Man klickar på moduler, ingångar och kabelsträckor för att skapa larm, kabelbrott, kortslutning och döda moduler och ser frontpanelens lysdioder, reläer, slingspänning och Modbus-trafik reagera. Ser ut som en stålgrå kontrollpanel med en ring av lila kretskort.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#eef1f3,#1f2327);--ink:light-dark(#0d0f11,#e9edf0);--mute:light-dark(#4b5560,#9aa5ae);--line:light-dark(#aab4bd,#39414a);--red:#e8251a;--yel:#f2b705;--grn:#1fae4b;--pur:#6b2fa3;--purl:#b48be0;--blu:#2f7fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+select,input[type=number]{min-height:44px;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 8px}
+.band{padding:16px max(4vw,16px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,5vw,44px)}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.set{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.set label{display:grid;font-size:13px;color:var(--mute);gap:2px}
+.set select,.set input{width:auto;min-width:84px}
+</style>
+<div class="band">
+<header>
+ <div><h1>ARion C1000 + IO44 · testsimulator</h1>
+ <p>Slinga 1 med IO44 IO-C12 och C1000-M M-A63. Protokoll enligt Angelos Modbus-karta v1 och larmlogik (sim_controller.py).</p></div>
+ <div class="set">
+  <label>Moduler<select id="sN"></select></label>
+  <label>Ringlängd m<select id="sL"><option>200</option><option selected>500</option><option>1000</option><option>2000</option></select></label>
+  <label>Ledare mm²<select id="sA"><option>0.8</option><option selected>1.0</option><option>1.5</option><option>2.5</option></select></label>
+  <label>Baud<select id="sB"><option>9600</option><option selected>38400</option></select></label>
+  <label>Tid<select id="sT"><option value="1">×1</option><option value="5" selected>×5</option><option value="20">×20</option></select></label>
+ </div>
+</header>
+</div>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+#ring{width:100%;height:auto;display:block;touch-action:manipulation}
+#ring text{font-family:Inter,sans-serif}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.fp{display:grid;gap:12px}
+.leds{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.led{display:flex;align-items:center;gap:8px;font-size:14px}
+.led i{width:18px;height:18px;border-radius:50%;background:light-dark(#c3c9ce,#2c3238);box-shadow:inset 0 -2px 0 #0003;flex:none}
+.led i.on{box-shadow:0 0 10px currentColor}
+.led i.fl{animation:fl 1s steps(2,start) infinite}
+@keyframes fl{50%{opacity:.15}}
+.relays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rel{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:13px}
+.rel b{display:block;font-size:15px}
+.rel.on{background:var(--red);color:#fff;border-color:var(--red)}
+.rel.ok{background:var(--grn);color:#fff;border-color:var(--grn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button.key{border-color:var(--pur)}
+.btns button.key.on{background:var(--pur);color:#fff}
+.lcd{background:#2f4a1e;color:#c9f26b;font-family:"JetBrains Mono",monospace;border-radius:6px;padding:8px 10px;font-size:14px;line-height:1.35;min-height:62px;white-space:pre-wrap;overflow-wrap:anywhere}
+.big{display:flex;gap:16px;flex-wrap:wrap}
+.big div{font-size:13px;color:var(--mute)}
+.big b{display:block;font-family:"Inter Tight",sans-serif;font-size:26px;color:var(--ink)}
+</style>
+<div class="band main">
+ <section class="card">
+  <svg id="ring" viewBox="0 0 440 420" role="img" aria-label="Slinga med moduler runt centralen"></svg>
+  <p class="hint">Tryck på en modul för detaljer. Tryck på en kabelsträcka för att växla: hel → brott → kortslutning.</p>
+ </section>
+ <section class="card fp">
+  <h2 style="font-size:22px">C1000 frontpanel</h2>
+  <div class="lcd" id="lcd"></div>
+  <div class="leds" id="leds"></div>
+  <div class="relays" id="rels"></div>
+  <div class="btns">
+   <button id="bAck">Kvittera</button>
+   <button id="bReset">Återställ</button>
+   <button id="bSil">Tysta larmdon</button>
+   <button id="bLamp">Lamptest</button>
+   <button id="bKey" class="key">Nyckel: DRIFT</button>
+  </div>
+  <div class="big">
+   <div>Cykeltid<b id="kCyc">–</b></div>
+   <div>Ström ände A<b id="kIA">–</b></div>
+   <div>Ström ände B<b id="kIB">–</b></div>
+   <div>Lägsta spänning<b id="kVmin">–</b></div>
+  </div>
+ </section>
+</div>
+
+<style>
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen button{background:light-dark(#fff,#262b30)}
+.scen button.warn{border-color:var(--red)}
+</style>
+<div class="band" style="padding-top:0">
+ <h2 style="font-size:20px;margin-bottom:8px">Scenarier</h2>
+ <div class="scen" id="scen"></div>
+</div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ins{display:grid;gap:8px}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.inrow small{display:block;color:var(--mute);font-size:13px}
+.st{font-weight:600}
+.st.ALARM,.st.PENDING{color:var(--red)}.st.LATCHED,.st.ACKED{color:#c26a00}.st.fault{color:#b38700}
+.outs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.outs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.regs{width:100%;border-collapse:collapse;font-size:13px}
+.regs td{border-bottom:1px solid var(--line);padding:4px 6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#log,#mb{max-height:320px;overflow:auto;margin:0;padding:0;list-style:none}
+#log li,#mb li{border-bottom:1px solid var(--line);padding:4px 0;font-size:14px}
+#log li.a{color:var(--red)}#log li.f{color:#b38700}
+.bars{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:13px}
+.bar span{height:14px;background:var(--grn);border-radius:3px}
+.bar span.w{background:var(--yel)}.bar span.x{background:var(--red)}
+.dev li{margin-bottom:8px}
+.dev label{display:flex;gap:8px;align-items:center;margin-top:4px}
+</style>
+<div class="band two" style="padding-top:0">
+ <section class="card" id="det"></section>
+ <section class="card">
+  <div class="tabs" role="tablist">
+   <button role="tab" data-t="log" aria-selected="true">Händelser</button>
+   <button role="tab" data-t="mb" aria-selected="false">Modbus</button>
+   <button role="tab" data-t="v" aria-selected="false">Spänning</button>
+   <button role="tab" data-t="dev" aria-selected="false">Avvikelser</button>
+  </div>
+  <div data-p="log"><ul id="log"></ul></div>
+  <div data-p="mb" hidden><p class="hint" style="margin:0 0 6px">Ramar till och från vald modul samt fel. CRC beräknad enligt Modbus RTU.</p><ul id="mb" class="mono"></ul></div>
+  <div data-p="v" hidden><div class="bars" id="bars"></div><p class="hint">Grön ≥ 22 V (marginalmål) · gul 16,5–22 V · röd under start­gränsen 16,5 V (LM5163), modulen stannar.</p></div>
+  <div data-p="dev" hidden>
+   <p class="hint" style="margin-top:0">Skillnader mellan Angelos Modbus-karta v1 och hårdvaran IO-C12/M-A63 som simulatorn hittar. Underlag till Angelo när Romeo godkänner.</p>
+   <ol class="dev">
+    <li><b>Spänningsgränser.</b> Kartan har SUPPLY_LOW 14,0 V och SUPPLY_HIGH 30,0 V (24 V-system). Slingan går på 20–40 V och C1000 matar 39,3 V, så alla moduler skulle flagga SUPPLY_HIGH.
+     <label><input type="checkbox" id="cLim"> Använd kartans gränser 14/30 V</label></li>
+    <li><b>Hastighet.</b> Kartan säger 38 400 baud, verifieringen föreslår startprov på 9 600 bit/s med AC-terminering. Byt Baud ovan och se cykeltiden.</li>
+    <li><b>Adress.</b> Kartan bygger på DIP-omkopplare (DIP_ADDRESS, DIP_CHANGED). IO-C12 har två knappar och display, adressen sparas i flash.</li>
+    <li><b>Antal.</b> Kartan ger 1–60 adresser per linje. Romeo har krävt 100 per slinga, beräkningen pekar på 25 per ring.</li>
+    <li><b>Isolatorer saknas.</b> Inga register för kraftisolator (ISO_ON) eller K5 (dataisolator). Slingbrott och kortslutning kan inte rapporteras eller styras, och stegvis inkoppling (FW-03, FW-05) går inte att göra.</li>
+    <li><b>Två portar.</b> IO44 har två RS-485-kretsar (U3, U8) och centralen frågar från båda ändar. Kartan beskriver en enda buss; regel för vilken port som svarar saknas.</li>
+    <li><b>Utgångar.</b> Kartan har OUT1–OUT4. Zonecheck-utgången O5 (5 V, max 30 mA) och 24 V-utgången J5 saknar register. Zonprovets pump på OUT1 kräver ett DIN-relä.</li>
+    <li><b>Brownout.</b> FW-04 (stäng reläer, O5, display och TX vid spänningsfall, rör inte K5) finns inte i kartan.</li>
+   </ol>
+  </div>
+ </section>
+</div>
+
+<div class="band" style="padding-top:0"><p class="hint">Modell: konstant effekt per modul (vila 85 mW, 187 mW per aktivt relä vid 80 % verkningsgrad), koppar 18,1 Ω/km/mm² vid 20 °C räknat vid 40 °C, 0,148 Ω per isolatorpar, 39,3 V från båda ändar, eFuse 1,46 A per ände. Larmlogiken följer Angelos simulerade controller; tider förkortade (flödesvakt 10 s). Ingen riktig firmware – detta är en provmodell.</p></div>
+
+<script>
+{
+// ---------------- model ----------------
+const TYPES={FLODESVAKT:'Flödesvakt',SERVICEVENTIL:'Serviceventil',PRESSOSTAT:'Pressostat',PUMP_RUN:'Pump i drift'};
+const LATCH=new Set(['PRESSOSTAT','FLODESVAKT']);
+const CH_DEF=[{type:'FLODESVAKT',cat:'A',contact:'NO',delay:10},{type:'SERVICEVENTIL',cat:'B',contact:'NC',delay:0},{type:'PRESSOSTAT',cat:'A',contact:'NO',delay:0},{type:'PUMP_RUN',cat:'DRIFT',contact:'NO',delay:0}];
+const PHYS={CLOSED:0,OPEN:1,LINE_OPEN:2,LINE_SHORT:3};
+const ADC={CLOSED:1.32,OPEN:1.89,LINE_OPEN:3.3,LINE_SHORT:0};
+const P_BASE=.085,P_REL=.15/.8,V0=39.3,UVLO=16.5,EFUSE=1.46,R_ISO=.148;
+const S={n:12,L:500,A:1,baud:38400,ts:5,mods:[],segs:[],t:0,sel:0,key:false,silenced:false,lamp:0,events:[],mb:[],cyc:0,acc:0,
+  sysF:{},zc:null,angeloLim:false,IA:0,IB:0};
+
+function mkMod(i){return{addr:i+1,phys:CH_DEF.map(c=>c.contact==='NC'?'CLOSED':'OPEN'),out:[0,0,0,0],dead:false,silent:false,
+  V:V0,miss:0,lost:false,known:false,restarted:true,changes:0,pts:CH_DEF.map(c=>({...c,state:'NORMAL',acked:true,fault:null,fUn:false,since:0})),disp:0}}
+function build(){S.mods=Array.from({length:S.n},(_,i)=>mkMod(i));S.segs=Array(S.n+1).fill('ok');S.sysF={};sysUn.clear();S.zc=null;S.sel=0;S.events=[];S.mb=[];
+  ev('Systemstart, slinga 1 med '+S.n+' moduler')}
+function ev(txt,k=''){S.events.unshift({t:S.t,txt,k});if(S.events.length>200)S.events.pop()}
+
+// condition seen by the controller
+function cond(m,c){const p=m.phys[c];if(p==='LINE_OPEN')return'OPEN';if(p==='LINE_SHORT')return'SHORT';
+  const closed=p==='CLOSED';return (m.pts[c].contact==='NO')===closed?'ACTIVE':'NORMAL'}
+function setCond(m,c,want){const no=m.pts[c].contact==='NO';
+  m.phys[c]={NORMAL:no?'OPEN':'CLOSED',ACTIVE:no?'CLOSED':'OPEN',OPEN:'LINE_OPEN',SHORT:'LINE_SHORT'}[want];m.changes++}
+
+// DC solve: nodes 0..n+1, 0 and n+1 are sources
+function power(){const n=S.n,rkm=18.1/S.A*(1+.00393*20),rs=2*rkm*S.L/1000/(n+1);
+  const g=S.segs.map(s=>s==='ok'?1/rs:0);
+  // islands reachable from sources
+  const fed=Array(n).fill(false);for(let i=0;i<n&&g[i]>0;i++)fed[i]=true;for(let i=n-1;i>=0&&g[i+1]>0;i--)fed[i]=true;
+  let V=S.mods.map(m=>m.V>1?m.V:V0),collapse=false;
+  for(let it=0;it<40;it++){
+    const I=S.mods.map((m,i)=>fed[i]&&!m.dead&&V[i]>=UVLO?load(m)/Math.max(V[i],1):0);
+    // Thomas algorithm on fed nodes with internal isolator resistance added to segment (module passes)
+    const a=[],b=[],c=[],d=[];
+    for(let i=0;i<n;i++){const gl=gIso(g[i],i>0),gr=gIso(g[i+1],i<n-1);a[i]=-gl;c[i]=-gr;b[i]=gl+gr||1;
+      d[i]=-I[i]+(i===0?gl*V0:0)+(i===n-1?gr*V0:0);if(i===0)a[i]=0;if(i===n-1)c[i]=0;if(!fed[i]){a[i]=0;c[i]=0;b[i]=1;d[i]=0}}
+    for(let i=1;i<n;i++){const w=a[i]/b[i-1];b[i]-=w*c[i-1];d[i]-=w*d[i-1]}
+    const nv=Array(n);nv[n-1]=d[n-1]/b[n-1];for(let i=n-2;i>=0;i--)nv[i]=(d[i]-c[i]*nv[i+1])/b[i];
+    if(nv.some(v=>!isFinite(v))){collapse=true;break}
+    V=nv.map((v,i)=>fed[i]?Math.max(v,0):0)}
+  S.mods.forEach((m,i)=>{m.V=m.dead?0:V[i]});
+  S.IA=g[0]?(V0-(fed[0]?V[0]:V0))*gIso(g[0],false):0;S.IB=g[n]?(V0-(fed[n-1]?V[n-1]:V0))*gIso(g[n],false):0;
+  return collapse}
+function gIso(g,passes){return g?1/(1/g+(passes?R_ISO:0)):0}
+function load(m){return P_BASE+m.out.filter(Boolean).length*P_REL+(m.disp>S.t?.03:0)}
+
+// data reachability: from end A or end B through healthy segments
+function reach(i){let a=true;for(let k=0;k<=i;k++)if(S.segs[k]!=='ok')a=false;let b=true;for(let k=i+1;k<=S.n;k++)if(S.segs[k]!=='ok')b=false;return a||b}
+function alive(m,i){return !m.dead&&!m.silent&&m.V>=UVLO&&reach(i)}
+
+// Modbus frames
+function crc16(bytes){let c=0xFFFF;for(const x of bytes){c^=x;for(let k=0;k<8;k++)c=c&1?(c>>1)^0xA001:c>>1}return c}
+function frame(b){const c=crc16(b);return [...b,c&255,c>>8]}
+const hex=a=>a.map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+function regs(m){const lo=S.angeloLim?14000:20000,hi=S.angeloLim?30000:40000,mv=Math.round(m.V*1000);
+  let st=0;if(m.restarted)st|=1;if(mv<lo)st|=4;if(mv>hi)st|=8;
+  const inp=m.phys.reduce((s,p,c)=>s|(PHYS[p]<<(4*c)),0),out=m.out.reduce((s,o,c)=>s|((o?8:0)|4)<<(4*c),0);
+  return{st,inp,out,ch:m.changes&0xFFFF,mv}}
+function mbLog(txt){S.mb.unshift({t:S.t,txt});if(S.mb.length>80)S.mb.pop()}
+
+function cycleTime(){const bytes=8+13,tb=10/S.baud;return S.n*(bytes*tb+2*Math.max(1.75e-3,3.5*11/S.baud)+.002)}
+
+function poll(){S.mods.forEach((m,i)=>{
+  const sel=i===S.sel;
+  if(alive(m,i)){
+    if(!m.known||m.restarted){
+      if(m.lost)ev('Modul '+m.addr+' tillbaka','');
+      if(sel||m.lost){mbLog(`→ ${hex(frame([m.addr,4,0,0,0,8]))}  identitet`);
+      mbLog(`→ ${hex(frame([m.addr,16,1,16,0,13,26]))}…  konfiguration 0x0110×13`);
+      mbLog(`→ ${hex(frame([m.addr,6,1,1,0,1]))}  CONFIG_DONE`)}
+      m.known=true;m.restarted=false;m.lost=false;m.miss=0}
+    const r=regs(m);m.miss=0;
+    if(sel){mbLog(`→ ${hex(frame([m.addr,4,0,16,0,4]))}`);
+      mbLog(`← ${hex(frame([m.addr,4,8,r.st>>8,r.st&255,r.inp>>8,r.inp&255,r.out>>8,r.out&255,r.ch>>8,r.ch&255]))}`)}
+    if(r.st&4)setSys('LOW'+m.addr,'Låg spänning modul '+m.addr);else clrSys('LOW'+m.addr);
+    if(r.st&8)setSys('HIGH'+m.addr,'SUPPLY_HIGH modul '+m.addr);else clrSys('HIGH'+m.addr);
+  }else{
+    m.miss++;if(sel||m.miss===3)mbLog(`→ ${hex(frame([m.addr,4,0,16,0,4]))}  ingen svar (${m.miss})`);
+    if(m.miss>=3&&!m.lost){m.lost=true;m.restarted=true;ev('MODULE_LOST: modul '+m.addr+(m.V<UVLO&&!m.dead?' (för låg spänning)':''),'f')}
+  }})}
+const sysUn=new Set();
+function setSys(k,txt){if(!S.sysF[k]){S.sysF[k]=txt;sysUn.add(k);ev(txt,'f')}}
+function clrSys(k){if(S.sysF[k]){ev(S.sysF[k]+' – återställt');delete S.sysF[k];sysUn.delete(k)}}
+
+// alarm logic (port of sim_controller.py)
+function evaluate(){S.mods.forEach((m,i)=>m.pts.forEach((p,c)=>{
+  const cd=m.lost?'NORMAL':cond(m,c);
+  let f=m.lost?'MODULE_LOST':(cd==='OPEN'||cd==='SHORT'?cd:null);
+  if(f!==p.fault){p.fUn=false;if(f==='OPEN'||f==='SHORT'){ev(`Fel ${f==='OPEN'?'avbrott':'kortslutning'}: M${m.addr} IN${c+1} ${TYPES[p.type]}`,'f');p.fUn=true}
+    else if(!f&&(p.fault==='OPEN'||p.fault==='SHORT'))ev(`Linje OK: M${m.addr} IN${c+1}`);p.fault=f}
+  let active=cd==='ACTIVE'&&!f;
+  if(S.zc&&S.zc.m===i&&S.zc.c===c&&S.zc.suppress)active=false;
+  const latch=LATCH.has(p.type),auto=p.cat==='DRIFT';
+  const name=`M${m.addr} IN${c+1} ${TYPES[p.type]}`;
+  if(p.state==='NORMAL'){if(active){if(p.delay>0){p.state='PENDING';p.since=S.t;ev('Fördröjning startad: '+name)}else raise(p,name,auto)}}
+  else if(p.state==='PENDING'){if(!active){p.state='NORMAL';ev('Fördröjning avbruten: '+name)}else if(S.t-p.since>=p.delay)raise(p,name,auto)}
+  else if(p.state==='ALARM'||p.state==='ACKED'){if(!active&&!f){if(latch){p.state='LATCHED';ev('Orsak borta, låst: '+name)}else{p.acked=true;p.state='NORMAL';ev('Larm upphört: '+name)}}}
+  else if(p.state==='LATCHED'){if(active)raise(p,name,auto)}
+}))}
+function raise(p,name,auto){p.acked=auto;p.state=auto?'ACKED':'ALARM';
+  ev((p.cat==='A'?'A-LARM: ':p.cat==='B'?'B-larm: ':'Drift: ')+name,p.cat==='A'?'a':'');
+  if(S.silenced&&(p.cat==='A'||p.cat==='B')){S.silenced=false;ev('Larmdon ljuder igen (nytt larm)')}}
+
+function status(){let a=0,bU=0,c=0,dr=0,fp=0,un=false;
+  S.mods.forEach(m=>m.pts.forEach(p=>{const on=['ALARM','ACKED','LATCHED'].includes(p.state);
+    if(p.fault)fp++;if(p.fUn)un=true;if(p.cat==='A'&&on)a++;if(p.cat==='B'&&on&&!p.acked)bU++;if(p.cat==='B'&&p.state==='ACKED')c++;
+    if(p.cat==='DRIFT'&&on)dr++;if(p.cat!=='DRIFT'&&on&&!p.acked)un=true}));
+  const lost=S.mods.filter(m=>m.lost).length,faults=fp+Object.keys(S.sysF).length+(S.zc&&S.zc.res==='fail'?1:0);
+  if(sysUn.size)un=true;
+  return{a,bU,c,dr,faults,lost,un,K:{K1_A:a>0,K2_B:bU>0,K3_FAULT_OK:faults===0,K4_C:c>0}}}
+
+// segment faults → system faults
+function segFaults(){S.segs.forEach((s,k)=>{const nm=k===0?'C1000 A – M1':k===S.n?`M${S.n} – C1000 B`:`M${k} – M${k+1}`;
+  if(s==='break')setSys('SEG'+k,'Slingbrott '+nm);else clrSys('SEG'+k);
+  if(s==='short')setSys('SH'+k,'Kortslutning '+nm+', grannarnas isolatorer öppnade');else clrSys('SH'+k)})}
+
+// zonecheck: flow switch M1 IN1, pump M1 OUT1
+function zone(){const z=S.zc;if(!z||z.done)return;const m=S.mods[z.m];
+  if(z.ph==='pump'){if(m.out[0]&&alive(m,z.m)&&z.ok&&S.t-z.t0>=6&&cond(m,z.c)==='NORMAL')setCond(m,z.c,'ACTIVE');
+    if(cond(m,z.c)==='ACTIVE'){m.out[0]=0;z.ph='ret';z.t1=S.t;ev(`Zonprov: flödesvakt reagerade efter ${Math.round(S.t-z.t0)} s, pump av`)}
+    else if(S.t-z.t0>=20){m.out[0]=0;z.res='fail';z.done=true;z.suppress=false;ev('Zonprov misslyckades: flödesvakten reagerade inte','f')}}
+  else if(z.ph==='ret'){if(S.t-z.t1>=3&&z.ok&&cond(m,z.c)==='ACTIVE')setCond(m,z.c,'NORMAL');
+    if(cond(m,z.c)==='NORMAL'){z.res='ok';z.done=true;z.suppress=false;ev(`Zonprov 1 OK (${Math.round(S.t-z.t0)} s)`)}
+    else if(S.t-z.t1>=15){z.suppress=false;z.done=true;z.res='fail';ev('Zonprov: flödet stannar inte – verkligt vattenflöde → A-larm','a')}}}
+
+function step(dt){S.t+=dt;const col=power();
+  if(col&&!S.sysF.COL)setSys('COL','Slingan kollapsar – för hög last');else if(!col)clrSys('COL');
+  if(S.IA>EFUSE)setSys('EFA','eFuse ände A överskriden');else clrSys('EFA');
+  if(S.IB>EFUSE)setSys('EFB','eFuse ände B överskriden');else clrSys('EFB');
+  segFaults();S.acc+=dt;const ct=cycleTime();while(S.acc>=ct){S.acc-=ct;poll()}S.cyc=ct;zone();evaluate()}
+
+// ---------------- view ----------------
+const $=id=>document.getElementById(id);
+const ring=$('ring');
+function geo(){const cx=220,cy=190,R=165,n=S.n,pts=[];
+  for(let i=0;i<n;i++){const th=(118+(i+1)*304/(n+1))*Math.PI/180;pts.push([cx+R*Math.cos(th),cy+R*Math.sin(th)])}
+  return{cx,cy,R,pts,A:[cx-38,cy+R+22],B:[cx+38,cy+R+22]}}
+function drawRing(){const G=geo(),n=S.n,st=status(),w=Math.max(18,Math.min(34,900/(n+3)));
+  const nodes=[G.A,...G.pts,G.B];let s='';
+  for(let k=0;k<=n;k++){const[a,b]=[nodes[k],nodes[k+1]],sg=S.segs[k];
+    const col=sg==='break'?'var(--red)':sg==='short'?'#e07b00':'var(--mute)';
+    s+=`<g class="seg" data-k="${k}" style="cursor:pointer"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="22"/>`+
+      `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${sg==='ok'?3:5}" stroke-dasharray="${sg==='break'?'4 6':''}"/>`;
+    if(sg!=='ok')s+=`<text x="${(a[0]+b[0])/2}" y="${(a[1]+b[1])/2-6}" font-size="13" text-anchor="middle" fill="${col}" font-weight="700">${sg==='break'?'brott':'kortsl.'}</text>`;
+    s+='</g>'}
+  s+=`<rect x="${G.cx-70}" y="${G.cy+G.R+8}" width="140" height="44" rx="8" fill="#5b636b"/><text x="${G.cx}" y="${G.cy+G.R+28}" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">C1000 slinga 1</text>`+
+     `<text x="${G.cx-56}" y="${G.cy+G.R+46}" font-size="11" fill="#dfe3e6">A</text><text x="${G.cx+50}" y="${G.cy+G.R+46}" font-size="11" fill="#dfe3e6">B</text>`;
+  S.mods.forEach((m,i)=>{const[x,y]=G.pts[i],on=alive(m,i),fault=m.lost||m.pts.some(p=>p.fault)||m.V<22,sel=i===S.sel,blink=Math.floor(S.t*2)%2;
+    const red=m.pts.map((p,c)=>['ALARM','ACKED','LATCHED','PENDING'].includes(p.state)||cond(m,c)==='ACTIVE');
+    s+=`<g class="mod" data-i="${i}" style="cursor:pointer"><rect x="${x-w/2-4}" y="${y-w*.4-4}" width="${w+8}" height="${w*.8+8}" fill="transparent"/>`+
+      `<rect x="${x-w/2}" y="${y-w*.4}" width="${w}" height="${w*.8}" rx="3" fill="${m.dead?'#555':'var(--pur)'}" stroke="${sel?'var(--blu)':'#3b1663'}" stroke-width="${sel?3:1}"/>`+
+      `<text x="${x}" y="${y+3}" text-anchor="middle" font-size="${w>26?11:9}" fill="#fff" font-weight="700">${m.addr}</text>`+
+      `<circle cx="${x-w/2+4}" cy="${y-w*.4+4}" r="2.6" fill="${on&&blink?'var(--grn)':'#2a2a2a'}"/>`+
+      `<circle cx="${x+w/2-4}" cy="${y-w*.4+4}" r="2.6" fill="${fault&&!m.dead?'var(--yel)':'#2a2a2a'}"/>`+
+      red.map((r,c)=>`<rect x="${x-w/2+3+c*(w-6)/4}" y="${y+w*.4-5}" width="${(w-6)/4-1}" height="3" fill="${r?'var(--red)':'#2a2a2a'}"/>`).join('')+
+      `<text x="${x}" y="${y-w*.4-6}" text-anchor="middle" font-size="10" fill="${m.V<UVLO?'var(--red)':m.V<22?'#c48a00':'var(--mute)'}">${m.dead?'död':m.V.toFixed(1)}</text></g>`});
+  ring.innerHTML=s}
+
+function drawPanel(){const st=status(),lamp=S.lamp>S.t;
+  const L=[['Brand (A)',st.a>0,'var(--red)'],['B-larm',st.bU>0?'fl':st.c>0,'var(--yel)'],['Fel',st.faults>0,'var(--yel)'],['Drift­indikering',st.dr>0,'var(--grn)'],
+    ['Nät / drift',true,'var(--grn)'],['Larmdon tystade',S.silenced,'var(--yel)'],['Summer',st.un,'var(--blu)'],['Zonprov',!!(S.zc&&!S.zc.done),'var(--yel)']];
+  $('leds').innerHTML=L.map(([n,on,c])=>{const o=lamp||on;return`<div class="led" style="color:${c}"><i class="${o?'on':''} ${on==='fl'&&!lamp?'fl':''}" style="${o?'background:'+c:''}"></i><span style="color:var(--ink)">${n}</span></div>`}).join('');
+  $('rels').innerHTML=Object.entries(st.K).map(([k,v])=>{const ok=k==='K3_FAULT_OK';return`<div class="rel ${v?(ok?'ok':'on'):''}"><b>${k.slice(0,2)}</b>${{K1_A:'A-larm',K2_B:'B-larm',K3_FAULT_OK:ok&&v?'Fel: ingen':'Fel',K4_C:'C-larm'}[k]}</div>`}).join('');
+  const act=[];S.mods.forEach(m=>m.pts.forEach((p,c)=>{if(['ALARM','ACKED','LATCHED','PENDING'].includes(p.state))act.push(`${p.state==='PENDING'?'Förd.':p.cat==='B'&&p.state==='ACKED'?'C':p.cat} M${m.addr} IN${c+1} ${TYPES[p.type]}`)}));
+  const fl=[...Object.values(S.sysF),...S.mods.flatMap(m=>m.pts.map((p,c)=>p.fault&&p.fault!=='MODULE_LOST'?`Fel M${m.addr} IN${c+1} ${p.fault==='OPEN'?'avbrott':'kortsl.'}`:null).filter(Boolean)),...S.mods.filter(m=>m.lost).map(m=>`Modul ${m.addr} saknas`)];
+  $('lcd').textContent=act.length||fl.length?[...act,...fl].slice(0,4).join('\n')+(act.length+fl.length>4?`\n+${act.length+fl.length-4} till`:''):'ARion C1000\nNormal drift';
+  $('bKey').textContent='Nyckel: '+(S.key?'TEKNIKER':'DRIFT');$('bKey').classList.toggle('on',S.key);
+  $('kCyc').textContent=(S.cyc*1000).toFixed(0)+' ms';$('kIA').textContent=S.IA.toFixed(2)+' A';$('kIB').textContent=S.IB.toFixed(2)+' A';
+  const vm=Math.min(...S.mods.filter(m=>!m.dead&&m.V>0).map(m=>m.V),99);$('kVmin').textContent=vm<99?vm.toFixed(1)+' V':'–'}
+
+const CONDNAME={NORMAL:'Normal',ACTIVE:'Aktiv',OPEN:'Avbrott',SHORT:'Kortslutning'};
+const NEXT={NORMAL:'ACTIVE',ACTIVE:'OPEN',OPEN:'SHORT',SHORT:'NORMAL'};
+const STNAME={NORMAL:'Normal',PENDING:'Fördröjning',ALARM:'Larm',ACKED:'Kvitterat',LATCHED:'Låst'};
+function drawDet(){const i=S.sel,m=S.mods[i];if(!m)return;const r=regs(m);
+  $('det').innerHTML=`<h2 style="font-size:22px">IO44 adress ${m.addr} <span style="font-size:15px;color:var(--mute);font-weight:500">${m.dead?'död':m.lost?'saknas':alive(m,i)?'svarar':'svarar inte'} · ${m.V.toFixed(1)} V · ${(load(m)*1000).toFixed(0)} mW</span></h2>
+  <div class="ins" style="margin-top:10px">${m.pts.map((p,c)=>{const cd=cond(m,c);return`<div class="inrow"><div><b>IN${c+1} ${TYPES[p.type]}</b> <small>${p.cat}-kategori · ${p.contact}${p.delay?' · fördröjning '+p.delay+' s':''} · ${m.phys[c]} · ADC ${ADC[m.phys[c]].toFixed(2)} V</small>
+   <span class="st ${p.fault?'fault':p.state}">${p.fault?(p.fault==='MODULE_LOST'?'Modul saknas':'Fel '+CONDNAME[p.fault]):STNAME[p.state]+(p.state==='PENDING'?' '+Math.max(0,p.delay-(S.t-p.since)).toFixed(0)+' s':'')}</span></div>
+   <button data-in="${c}">${CONDNAME[cd]} → ${CONDNAME[NEXT[cd]]}</button></div>`}).join('')}</div>
+  <div class="outs">${m.out.map((o,c)=>`<button data-out="${c}" class="${o?'on':''}">K${c+1} ${o?'till':'från'}</button>`).join('')}</div>
+  <div class="btns"><button data-a="dead">${m.dead?'Slå på ström':'Bryt ström'}</button><button data-a="silent">${m.silent?'Svara igen':'Sluta svara'}</button><button data-a="disp">Visa adress 30 s</button></div>
+  <div class="scroll" style="margin-top:10px"><table class="regs mono"><tr><td>STATUS 0x0010</td><td>0x${r.st.toString(16).padStart(4,'0')}</td><td>${[r.st&1?'RESTARTED':'',r.st&4?'SUPPLY_LOW':'',r.st&8?'SUPPLY_HIGH':''].filter(Boolean).join(' ')||'OK'}</td></tr>
+   <tr><td>INPUTS 0x0011</td><td>0x${r.inp.toString(16).padStart(4,'0')}</td><td>${m.phys.map((p,c)=>c+1+':'+PHYS[p]).join(' ')}</td></tr>
+   <tr><td>OUTPUTS 0x0012</td><td>0x${r.out.toString(16).padStart(4,'0')}</td><td>bit3 = aktiv</td></tr>
+   <tr><td>CHANGES 0x0013</td><td>${r.ch}</td><td></td></tr><tr><td>SUPPLY_MV 0x0020</td><td>${r.mv}</td><td>mV</td></tr></table></div>`}
+
+function drawLists(){$('log').innerHTML=S.events.slice(0,120).map(e=>`<li class="${e.k}">${fmt(e.t)} · ${esc(e.txt)}</li>`).join('');
+  $('mb').innerHTML=S.mb.slice(0,60).map(e=>`<li>${fmt(e.t)} ${esc(e.txt)}</li>`).join('');
+  $('bars').innerHTML=S.mods.map(m=>{const v=m.dead?0:m.V;return`<div class="bar"><b>M${m.addr}</b><span class="${v<UVLO?'x':v<22?'w':''}" style="width:${Math.max(1,v/V0*100)}%"></span><span>${m.dead?'död':v.toFixed(1)+' V'}</span></div>`}).join('')}
+const fmt=t=>{const s=Math.floor(t);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){drawRing();drawPanel();drawDet();drawLists()}
+
+// ---------------- scenarios ----------------
+const mid=()=>Math.floor(S.n/2);
+const SC=[
+ ['Vattenflöde M3',()=>setCond(S.mods[Math.min(2,S.n-1)],0,'ACTIVE')],
+ ['Flödet upphör M3',()=>setCond(S.mods[Math.min(2,S.n-1)],0,'NORMAL')],
+ ['Serviceventil stängd M5',()=>setCond(S.mods[Math.min(4,S.n-1)],1,'ACTIVE')],
+ ['Kabelbrott mitt',()=>{S.segs[mid()]='break'}],
+ ['Två brott',()=>{S.segs[2]='break';S.segs[S.n-2]='break'},1],
+ ['Kortslutning slinga',()=>{S.segs[mid()+1]='short'},1],
+ ['Död modul M4',()=>{S.mods[Math.min(3,S.n-1)].dead=true}],
+ ['Avbrott givare M6 IN2',()=>setCond(S.mods[Math.min(5,S.n-1)],1,'OPEN')],
+ ['Zonprov zon 1',()=>startZone(true)],
+ ['Zonprov, trasig flödesvakt',()=>startZone(false)],
+ ['Alla reläer till',()=>S.mods.forEach(m=>m.out=[1,1,1,1]),1],
+ ['Allt normalt',()=>{const k=S.key;build();S.key=k}]];
+function startZone(ok){if(S.zc&&!S.zc.done)return;const st=status();
+  if(st.a){ev('Zonprov startar inte: aktivt brandlarm','f');return}
+  const m=S.mods[0];if(m.lost){ev('Zonprov startar inte: modulfel','f');return}
+  S.zc={m:0,c:0,ok,t0:S.t,ph:'pump',suppress:true,done:false};m.out[0]=1;ev('Zonprov zon 1 startat: pump M1 K1 till, flödesvakt M1 IN1 blockerad för larm')}
+$('scen').innerHTML=SC.map(([n,,w],i)=>`<button data-s="${i}" class="${w?'warn':''}">${n}</button>`).join('');
+$('scen').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;SC[+b.dataset.s][1]();step(0);draw()};
+
+// ---------------- controls ----------------
+for(let k=2;k<=25;k++)$('sN').insertAdjacentHTML('beforeend',`<option ${k===12?'selected':''}>${k}</option>`);
+$('sN').onchange=e=>{S.n=+e.target.value;build();step(0);draw()};
+$('sL').onchange=e=>{S.L=+e.target.value};$('sA').onchange=e=>{S.A=+e.target.value};
+$('sB').onchange=e=>{S.baud=+e.target.value};$('sT').onchange=e=>{S.ts=+e.target.value};
+$('cLim').onchange=e=>{S.angeloLim=e.target.checked};
+ring.onclick=e=>{const sg=e.target.closest('.seg'),md=e.target.closest('.mod');
+  if(md){S.sel=+md.dataset.i}else if(sg){const k=+sg.dataset.k;S.segs[k]={ok:'break',break:'short',short:'ok'}[S.segs[k]]}step(0);draw()};
+$('det').onclick=e=>{const m=S.mods[S.sel],b=e.target.closest('button');if(!b)return;
+  if(b.dataset.in){const c=+b.dataset.in;setCond(m,c,NEXT[cond(m,c)])}
+  else if(b.dataset.out){const c=+b.dataset.out;m.out[c]=m.out[c]?0:1;mbLog(`→ ${hex(frame([m.addr,6,1,0,...[m.out.reduce((s,o,k)=>s|(o<<(4*k)),0)].flatMap(v=>[v>>8,v&255])]))}  OUT_CMD`)}
+  else if(b.dataset.a==='dead'){m.dead=!m.dead;if(!m.dead){m.restarted=true}ev(m.dead?`Modul ${m.addr}: ström bruten`:`Modul ${m.addr}: ström på, startar om`)}
+  else if(b.dataset.a==='silent'){m.silent=!m.silent}
+  else if(b.dataset.a==='disp'){m.disp=S.t+30}
+  step(0);draw()};
+$('bAck').onclick=()=>{let n=0;S.mods.forEach(m=>m.pts.forEach(p=>{if(p.state==='ALARM'){p.state='ACKED';p.acked=true;n++}else if(p.state==='LATCHED'&&!p.acked){p.acked=true;n++}p.fUn=false}));sysUn.clear();ev('Kvittera ('+n+')');draw()};
+$('bReset').onclick=()=>{if(!S.key){ev('Återställ nekad: nyckeln måste vara i TEKNIKER','f');draw();return}
+  let rem=0;S.mods.forEach(m=>m.pts.forEach(p=>{if(p.state==='LATCHED'){p.state='NORMAL';p.acked=true}else if((p.state==='ALARM'||p.state==='ACKED')&&LATCH.has(p.type))rem++}));
+  if(S.zc&&S.zc.done)S.zc=null;ev('Återställ'+(rem?` – ${rem} orsak kvar`:''));if(S.silenced&&!status().a)S.silenced=false;step(0);draw()};
+$('bSil').onclick=()=>{if(!S.key){ev('Tysta nekad: nyckeln måste vara i TEKNIKER','f')}else{S.silenced=!S.silenced;ev(S.silenced?'Larmdon tystade':'Larmdon aktiva igen')}draw()};
+$('bLamp').onclick=()=>{S.lamp=S.t+3*S.ts;ev('Lamptest');draw()};
+$('bKey').onclick=()=>{S.key=!S.key;draw()};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;
+  document.querySelectorAll('.tabs [data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)};
+
+build();
+// start mid-use: one B-alarm example so the panel is not empty
+setCond(S.mods[4],1,'ACTIVE');step(0);step(.1);
+draw();
+setInterval(()=>{step(.25*S.ts);draw()},250);
+}
+</script>
+</body>
+</html>
